@@ -4,44 +4,43 @@ import AirLayout from '@air-robotics/docs-theme/AirLayout.astro';
 
 const pillars = [
   {
-    title: 'Open by Default',
+    title: 'Built to Do Real Work',
     description:
-      'Mechanical designs, schematics, firmware, and documentation are built to be read, reproduced, and improved by the community.',
+      'We focus on practical robots designed to do real work, combining mechanical design, electronics, software, and modern AI models.',
   },
   {
-    title: 'Independent Projects, Unified Hub',
+    title: 'Open Source, Free Forever',
     description:
-      'Each robot has its own standalone repository and local docs server, while automatically publishing into air-robotics.ai with one consistent brand experience.',
+      'Every CAD design, schematic, line of code, AI model, and build guide is open source so anyone can study, build, and improve it.',
   },
   {
-    title: 'Engineering Clarity',
+    title: 'Build It Your Way',
     description:
-      'Clean documentation, reproducible infrastructure, and disciplined dev-to-prod delivery keep every project dependable.',
+      'Make and source everything yourself from the open files, or order parts, kits, and help from the store when you want a head start.',
   },
 ] as const;
 ---
 
 <AirLayout
   title={`About | ${AIR_BRAND.fullName}`}
-  description="Learn about Air Robotics, our open-source robotics mission, and how we build and document every robot."
+  description="Learn about AIR Robotics, our open source AI and robotics mission, and how we build practical robots designed to do real work."
   currentPath="/about/"
 >
   <section class="page-hero">
     <div class="container hero-inner">
-      <div class="eyebrow">Company &amp; Mission</div>
       <h1 class="page-title">About {AIR_BRAND.fullName}</h1>
       <p class="hero-subtitle">
-        We build open-source robotics projects with clear, complete documentation so makers,
-        researchers, and engineers can go from idea to working hardware faster.
+        We build open source AI and robotics systems designed to do real work. Complete CAD
+        designs, electronics, software, AI models, and step by step guides so anyone can build a
+        real robot.
       </p>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
-      <div class="section-header">
-        <p class="section-kicker">How We Build</p>
-        <h2 class="section-title">Our Core Principles</h2>
+      <div class="section-header section-header-compact">
+        <h2 class="section-title">How We Build</h2>
       </div>
 
       <ul class="grid-3">
@@ -59,9 +58,9 @@ const pillars = [
 
   <section class="section section-surface">
     <div class="container hero-inner">
-      <h2 class="section-title">Ready to explore?</h2>
+      <h2 class="section-title">Ready to build?</h2>
       <p class="hero-subtitle">
-        Browse our robot catalog, dive into the documentation hub, or get in touch with the team.
+        Explore our open source robots, dive into the documentation, or get in touch with the team.
       </p>
       <div class="hero-actions">
         <a href="/robots/" class="btn btn-primary">Explore Robots</a>

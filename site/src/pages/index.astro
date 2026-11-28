@@ -7,7 +7,7 @@ const hasMultipleRobots = ROBOTS.length > 1;
 
 const getRobotSubtitle = (slug: string, fallback: string): string =>
   slug === 'fabrica'
-    ? 'Never fold laundry again. An open source clothes folding robot you can build at home.'
+    ? 'Never fold laundry again. An open source clothes folding robot you can build yourself.'
     : fallback;
 
 const steps = [
@@ -24,14 +24,14 @@ const steps = [
   {
     number: '3',
     title: 'Put it to work',
-    description: 'Run a real robot in your home.',
+    description: 'Run a real robot built by your own hands.',
   },
 ] as const;
 ---
 
 <AirLayout
   title={`${AIR_BRAND.fullName} | Open Source Robots`}
-  description="Build your own robot. Complete CAD designs, electronics, software, AI models, and step by step guides to build one at home."
+  description="Build your own robot. Complete CAD designs, electronics, software, AI models, and step by step guides to build a real robot."
   currentPath="/"
 >
   <section class="hero">
@@ -42,7 +42,7 @@ const steps = [
       </h1>
       <p class="hero-subtitle">
         Build your own robot. Complete CAD designs, electronics, software, AI models, and step by
-        step guides to build one at home.
+        step guides to build a real robot.
       </p>
       <div class="hero-actions">
         <a href="/robots/" class="btn btn-primary">Explore Robots</a>
