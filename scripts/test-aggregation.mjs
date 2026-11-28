@@ -124,7 +124,7 @@ Step 1: Assemble the Pilot Bot frame.
 
     fs.writeFileSync(tempManifest, stringify(manifestDoc), 'utf8');
 
-    syncRobotDocs(tempManifest);
+    syncRobotDocs(tempManifest, { useLocal: true });
 
     execFileSync('pnpm', ['build'], { cwd: REPO_ROOT, stdio: 'inherit' });
 

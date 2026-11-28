@@ -85,3 +85,62 @@ header.header {
   max-inline-size: 100%;
   overflow-x: auto;
 }
+
+/* Collapsible left sidebar + full-right "On this page" TOC for wide middle content */
+:root {
+  --air-toc-width: 14rem;
+}
+
+@media (min-width: 50rem) {
+  :root {
+    --sl-sidebar-width: 16.5rem;
+    --sl-content-width: 64rem;
+  }
+
+  html[data-sidebar-collapsed="true"] {
+    --sl-sidebar-width: 0px;
+  }
+
+  html[data-sidebar-collapsed="true"] .sidebar-pane {
+    width: 0 !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    border-inline-end: 0 !important;
+    overflow: hidden !important;
+    visibility: hidden;
+  }
+
+  .sidebar-pane {
+    transition: width 180ms ease;
+  }
+
+  .main-frame {
+    transition: padding-inline-start 180ms ease;
+  }
+}
+
+@media (min-width: 72rem) {
+  .right-sidebar-container {
+    width: var(--air-toc-width) !important;
+    flex: 0 0 var(--air-toc-width);
+  }
+
+  .right-sidebar {
+    width: var(--air-toc-width) !important;
+  }
+
+  .right-sidebar-panel .sl-container {
+    width: calc(var(--air-toc-width) - 2 * var(--sl-sidebar-pad-x)) !important;
+  }
+
+  [data-has-sidebar][data-has-toc] .main-pane {
+    width: auto !important;
+    flex: 1 1 0%;
+    min-width: 0;
+    --sl-content-margin-inline: auto;
+  }
+
+  html[data-sidebar-collapsed="true"] {
+    --sl-content-width: 74rem;
+  }
+}

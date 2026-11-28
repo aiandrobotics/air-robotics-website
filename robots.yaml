@@ -8,6 +8,7 @@ robots:
       ESP32-S3 FreeRTOS firmware, PCA9685 servo actuation, and BLE mobile control.
     repo: https://github.com/aiandrobotics/fabrica
     ref: main
+    localPath: ../../fabrica/fabrica
     docsPath: docs/src/content/docs
     assetsPath: docs/public
     syncEnabled: true
