@@ -10,9 +10,16 @@
     },
     "./tokens.css": "./src/styles/tokens.css",
     "./starlight.css": "./src/styles/starlight.css",
+    "./logo.webp": "./src/assets/logo.webp",
+    "./logo.png": "./src/assets/logo.png",
     "./AirLayout.astro": "./src/components/AirLayout.astro",
     "./AirHeader.astro": "./src/components/AirHeader.astro",
-    "./AirFooter.astro": "./src/components/AirFooter.astro"
+    "./AirFooter.astro": "./src/components/AirFooter.astro",
+    "./AirSearch.astro": "./src/components/AirSearch.astro",
+    "./AirAppDownload.astro": "./src/components/AirAppDownload.astro",
+    "./AirStarlightHeader.astro": "./src/components/AirStarlightHeader.astro",
+    "./AirThemeProvider.astro": "./src/components/AirThemeProvider.astro",
+    "./AirStarlightMobileFooter.astro": "./src/components/AirStarlightMobileFooter.astro"
   },
   "scripts": {
     "check": "tsc --noEmit"

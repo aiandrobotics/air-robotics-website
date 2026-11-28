@@ -1,0 +1,21 @@
+{
+  "name": "AIR Robotics",
+  "short_name": "AIR Robotics",
+  "description": "Open-source robotics and unified documentation hub.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050a14",
+  "theme_color": "#0284c7",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
