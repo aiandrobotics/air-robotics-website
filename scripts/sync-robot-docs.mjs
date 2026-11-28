@@ -125,7 +125,7 @@ function extractRobotSidebarItems(sourceRoot, robot) {
   return [{ autogenerate: { directory: `docs/${robot.slug}` } }];
 }
 
-function syncRobot(robot, manifestDir, { useLocal = true } = {}) {
+function syncRobot(robot, manifestDir, { useLocal = false } = {}) {
   let tempDir;
   let sourceRoot;
 
@@ -195,7 +195,7 @@ function syncRobot(robot, manifestDir, { useLocal = true } = {}) {
 
 export function syncRobotDocs(
   manifestPath = path.join(REPO_ROOT, 'robots.yaml'),
-  { useLocal = true } = {},
+  { useLocal = false } = {},
 ) {
   const { manifestDir, robots } = loadRobotsManifest(manifestPath);
 
