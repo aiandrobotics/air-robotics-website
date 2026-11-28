@@ -21,6 +21,12 @@ export const AIR_NAV_ITEMS: readonly AirNavItem[] = [
   { label: 'Robots', href: '/robots/' },
   { label: 'Docs', href: '/docs/' },
   { label: 'Store', href: '/store/' },
+] as const;
+
+export const AIR_FOOTER_ITEMS: readonly AirNavItem[] = [
+  { label: 'Robots', href: '/robots/' },
+  { label: 'Docs', href: '/docs/' },
+  { label: 'Store', href: '/store/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
 ] as const;

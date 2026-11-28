@@ -6,16 +6,15 @@ import { ROBOTS } from '../../data/robots';
 
 <AirLayout
   title={`Robots | ${AIR_BRAND.fullName}`}
-  description="Explore Air Robotics open-source robot projects and their unified documentation."
+  description="Explore AIR Robotics open source robots designed to do real work, complete with CAD, electronics, software, and AI models."
   currentPath="/robots/"
 >
   <section class="page-hero">
     <div class="container hero-inner">
-      <div class="eyebrow">Robot Catalog</div>
-      <h1 class="page-title">Open-Source Robots</h1>
+      <h1 class="page-title">Open Source Robots</h1>
       <p class="hero-subtitle">
-        Every robot is developed in its own standalone repository with complete documentation,
-        mechanics, electronics, and software.
+        Practical robots designed to do real work, with complete CAD designs, electronics,
+        software, AI models, and step by step guides.
       </p>
     </div>
   </section>
@@ -37,7 +36,7 @@ import { ROBOTS } from '../../data/robots';
                 </ul>
                 <div class="robot-actions">
                   <a href={robot.docsHref} class="btn btn-primary">
-                    Read {robot.name} Docs
+                    Build {robot.name}
                   </a>
                   <a
                     href={robot.repoUrl}
