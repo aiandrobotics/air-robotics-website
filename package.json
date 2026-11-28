@@ -14,6 +14,7 @@
     "lint": "biome check .",
     "format": "biome format --write .",
     "sync:docs": "node scripts/sync-robot-docs.mjs",
+    "sync:docs:local": "node scripts/sync-robot-docs.mjs --local",
     "test:aggregation": "node scripts/test-aggregation.mjs"
   },
   "devDependencies": {

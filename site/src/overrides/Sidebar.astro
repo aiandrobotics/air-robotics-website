@@ -1,0 +1,26 @@
+---
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+
+type SidebarEntry = (typeof Astro.locals.starlightRoute.sidebar)[number];
+
+function containsRobotPrefix(entry: SidebarEntry, prefix: string): boolean {
+  if (entry.type === 'link') {
+    return entry.href === prefix || entry.href.startsWith(prefix);
+  }
+  return entry.entries.some((child) => containsRobotPrefix(child, prefix));
+}
+
+const match = Astro.url.pathname.match(/^\/docs\/([^/]+)(?:\/|$)/);
+if (match) {
+  const prefix = `/docs/${match[1]}/`;
+  const robotGroup = Astro.locals.starlightRoute.sidebar.find((entry) =>
+    containsRobotPrefix(entry, prefix),
+  );
+  if (robotGroup) {
+    Astro.locals.starlightRoute.sidebar =
+      robotGroup.type === 'group' ? robotGroup.entries : [robotGroup];
+  }
+}
+---
+
+<Default><slot /></Default>

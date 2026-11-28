@@ -11,22 +11,28 @@ const robotSidebar = fs.existsSync(robotSidebarPath)
   ? JSON.parse(fs.readFileSync(robotSidebarPath, 'utf8'))
   : [];
 
+const starlightConfig = createAirStarlightConfig({
+  title: 'AIR Robotics',
+  description: 'Unified documentation hub for AIR Robotics open-source robots.',
+  sidebar: [
+    {
+      label: 'Documentation',
+      items: [{ label: 'Overview', slug: 'docs' }],
+    },
+    ...robotSidebar,
+  ],
+});
+
 export default defineConfig({
   site: 'https://air-robotics.ai',
   output: 'static',
   integrations: [
-    starlight(
-      createAirStarlightConfig({
-        title: 'AIR Robotics',
-        description: 'Unified documentation hub for AIR Robotics open-source robots.',
-        sidebar: [
-          {
-            label: 'Documentation',
-            items: [{ label: 'Overview', slug: 'docs' }],
-          },
-          ...robotSidebar,
-        ],
-      }),
-    ),
+    starlight({
+      ...starlightConfig,
+      components: {
+        ...starlightConfig.components,
+        Sidebar: './src/overrides/Sidebar.astro',
+      },
+    }),
   ],
 });

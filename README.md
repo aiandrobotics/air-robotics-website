@@ -24,8 +24,11 @@ Run from the repository root:
 # Install workspace dependencies
 pnpm install
 
-# Start local Astro dev server
-pnpm dev
+# Sync robot docs from Git repositories (robots.yaml) and start the local dev server
+pnpm sync:docs && pnpm dev
+
+# Or sync from local repository paths (localPath in robots.yaml) and start dev
+pnpm sync:docs:local && pnpm dev
 
 # Run Biome lint & format check
 pnpm lint
@@ -38,4 +41,13 @@ pnpm check
 
 # Build static production output to site/dist/
 pnpm build
+
+# Run automated multi-repo docs aggregation test
+pnpm test:aggregation
 ```
+
+> **Note:**
+> - `pnpm sync:docs` clones from the Git repositories defined in `robots.yaml` (used by all CI/CD builds; set `ROBOTS_READ_TOKEN` or `GITHUB_TOKEN` for private repositories).
+> - `pnpm sync:docs:local` is for local development only and copies from each robot's `localPath` instead of cloning.
+>
+> Both populate `site/src/content/docs/docs/`, `site/public/robots/`, and `site/src/generated/`. Run one of them before `pnpm dev` or `pnpm build` when testing aggregated robot documentation locally.
