@@ -17,8 +17,8 @@ export default defineConfig({
   integrations: [
     starlight(
       createAirStarlightConfig({
-        title: 'Air Robotics',
-        description: 'Unified documentation hub for Air Robotics open-source robots.',
+        title: 'AIR Robotics',
+        description: 'Unified documentation hub for AIR Robotics open-source robots.',
         sidebar: [
           {
             label: 'Documentation',

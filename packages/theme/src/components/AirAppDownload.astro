@@ -1,0 +1,273 @@
+---
+import { AIR_BRAND } from '../index';
+---
+
+<air-app-download>
+  <button
+    type="button"
+    class="air-app-trigger"
+    data-open-app-modal
+    aria-label="Download AIR Robotics mobile app"
+    title="Download mobile app"
+  >
+    <svg
+      width="17"
+      height="17"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect>
+      <path d="M12 18h.01"></path>
+    </svg>
+    <span class="air-app-label">App</span>
+  </button>
+
+  <dialog class="air-app-dialog" aria-labelledby="air-app-dialog-title">
+    <div class="air-app-panel">
+      <div class="air-app-header">
+        <div>
+          <h2 id="air-app-dialog-title" class="air-app-title">Get the {AIR_BRAND.name} App</h2>
+          <p class="air-app-subtitle">Control and monitor your robots on iOS and Android.</p>
+        </div>
+        <button
+          type="button"
+          class="air-app-close"
+          data-close-app-modal
+          aria-label="Close app download dialog"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="air-app-stores">
+        <a
+          href={AIR_BRAND.mobileApp.iosUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="air-store-btn"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.97 1.08.08 2.16-.54 2.82-1.34Z"
+            ></path>
+          </svg>
+          <span class="air-store-text">
+            <span class="air-store-kicker">Download on the</span>
+            <span class="air-store-name">App Store</span>
+          </span>
+        </a>
+
+        <a
+          href={AIR_BRAND.mobileApp.androidUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="air-store-btn"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M3.609 1.814 13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.33V3.144c0-.517.224-.998.609-1.33Zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635Zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491ZM5.864 2.658 16.8 8.99l-2.302 2.302-8.634-8.634Z"
+            ></path>
+          </svg>
+          <span class="air-store-text">
+            <span class="air-store-kicker">Get it on</span>
+            <span class="air-store-name">Google Play</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </dialog>
+</air-app-download>
+
+<script>
+  class AirAppDownload extends HTMLElement {
+    connectedCallback() {
+      const openBtn = this.querySelector<HTMLButtonElement>('[data-open-app-modal]');
+      const closeBtn = this.querySelector<HTMLButtonElement>('[data-close-app-modal]');
+      const dialog = this.querySelector<HTMLDialogElement>('dialog');
+
+      if (!openBtn || !closeBtn || !dialog) return;
+
+      openBtn.addEventListener('click', () => {
+        if (!dialog.open) dialog.showModal();
+      });
+
+      closeBtn.addEventListener('click', () => {
+        if (dialog.open) dialog.close();
+      });
+
+      dialog.addEventListener('click', (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+    }
+  }
+
+  if (!customElements.get('air-app-download')) {
+    customElements.define('air-app-download', AirAppDownload);
+  }
+</script>
+
+<style>
+  air-app-download {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .air-app-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-inline-size: 2.5rem;
+    min-block-size: 2.5rem;
+    padding-inline: 0.5rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted, #475569);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+
+  .air-app-trigger:hover {
+    background-color: var(--accent-soft, rgb(2 132 199 / 0.12));
+    color: var(--accent, #0284c7);
+  }
+
+  .air-app-label {
+    display: none;
+  }
+
+  @media (min-width: 64rem) {
+    .air-app-trigger {
+      min-block-size: 2.25rem;
+      padding-inline: 0.75rem;
+      border-color: var(--border, #dbe7f3);
+      background-color: var(--surface, #f4f8fc);
+      color: var(--fg, #0b1633);
+    }
+
+    .air-app-trigger:hover {
+      border-color: var(--accent, #0284c7);
+      background-color: var(--accent-soft, rgb(2 132 199 / 0.12));
+      color: var(--accent, #0284c7);
+    }
+
+    .air-app-label {
+      display: inline;
+    }
+  }
+
+  .air-app-dialog {
+    padding: 0;
+    margin: auto;
+    width: min(calc(100% - 2rem), 26rem);
+    max-width: 26rem;
+    border: 1px solid var(--border, #dbe7f3);
+    border-radius: 1.25rem;
+    background-color: var(--card, #ffffff);
+    color: var(--fg, #0b1633);
+    box-shadow: 0 24px 64px rgb(5 10 20 / 0.28);
+    overflow: hidden;
+  }
+
+  .air-app-dialog::backdrop {
+    background-color: rgb(5 10 20 / 0.55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .air-app-panel {
+    padding: 1.5rem;
+  }
+
+  .air-app-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block-end: 1.25rem;
+  }
+
+  .air-app-title {
+    font-size: 1.1875rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--fg, #0b1633);
+    margin: 0 0 0.25rem;
+  }
+
+  .air-app-subtitle {
+    font-size: 0.875rem;
+    color: var(--muted, #475569);
+    margin: 0;
+  }
+
+  .air-app-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: 999px;
+    border: 1px solid var(--border, #dbe7f3);
+    background-color: var(--surface, #f4f8fc);
+    color: var(--muted, #475569);
+    font-size: 0.875rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .air-app-close:hover {
+    border-color: var(--accent, #0284c7);
+    color: var(--fg, #0b1633);
+  }
+
+  .air-app-stores {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .air-store-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    padding: 0.875rem 1rem;
+    border-radius: 0.875rem;
+    border: 1px solid var(--border, #dbe7f3);
+    background-color: var(--surface, #f4f8fc);
+    color: var(--fg, #0b1633);
+    text-decoration: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .air-store-btn:hover {
+    border-color: var(--accent, #0284c7);
+    background-color: var(--accent-soft, rgb(2 132 199 / 0.12));
+    transform: translateY(-1px);
+  }
+
+  .air-store-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  .air-store-kicker {
+    font-size: 0.75rem;
+    color: var(--muted, #475569);
+  }
+
+  .air-store-name {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--fg, #0b1633);
+  }
+</style>

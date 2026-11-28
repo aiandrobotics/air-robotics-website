@@ -1,28 +1,67 @@
-/* Shared Starlight theme overrides for Air Robotics (main site + standalone robot repos) */
+/* Shared Starlight theme overrides matched to AIR Robotics logo palette (optical navy, cerulean, cyan) */
 :root {
   --sl-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-  --sl-color-accent-low: #0a2540;
-  --sl-color-accent: #0071e3;
-  --sl-color-accent-high: #7cc4ff;
-  --sl-color-bg: #000000;
-  --sl-color-bg-nav: #0a0a0c;
-  --sl-color-bg-sidebar: #0a0a0c;
-  --sl-color-hairline-light: #27272a;
-  --sl-color-hairline: #27272a;
+  --sl-nav-height: 4rem;
+  --sl-nav-pad-y: 0rem;
+  --sl-color-accent-low: #0b223d;
+  --sl-color-accent: #0284c7;
+  --sl-color-accent-high: #38bdf8;
+  --sl-color-bg: #050a14;
+  --sl-color-bg-nav: rgb(5 10 20 / 0.84);
+  --sl-color-bg-sidebar: #081020;
+  --sl-color-hairline-light: #1b2c4d;
+  --sl-color-hairline: #1b2c4d;
+
+  /* Shared AIR theme tokens for unified header & search modal */
+  --bg: #050a14;
+  --surface: #0a1224;
+  --card: #0e182e;
+  --fg: #f0f6fc;
+  --muted: #94a3b8;
+  --border: #1b2c4d;
+  --accent: #22d3ee;
+  --accent-soft: rgb(34 211 238 / 0.16);
 }
 
 :root[data-theme="light"] {
-  --sl-color-accent-low: #e6f2ff;
-  --sl-color-accent: #0071e3;
-  --sl-color-accent-high: #00448a;
+  --sl-color-accent-low: #e0f2fe;
+  --sl-color-accent: #0284c7;
+  --sl-color-accent-high: #0b1633;
   --sl-color-bg: #ffffff;
-  --sl-color-bg-nav: #ffffff;
-  --sl-color-bg-sidebar: #f5f5f7;
-  --sl-color-hairline-light: #e4e4e7;
-  --sl-color-hairline: #e4e4e7;
+  --sl-color-bg-nav: rgb(255 255 255 / 0.84);
+  --sl-color-bg-sidebar: #f4f8fc;
+  --sl-color-hairline-light: #dbe7f3;
+  --sl-color-hairline: #dbe7f3;
+
+  --bg: #ffffff;
+  --surface: #f4f8fc;
+  --card: #ffffff;
+  --fg: #0b1633;
+  --muted: #475569;
+  --border: #dbe7f3;
+  --accent: #0284c7;
+  --accent-soft: rgb(2 132 199 / 0.12);
+}
+
+/* Match frosted-glass header bar across docs and marketing pages */
+header.header {
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border);
 }
 
 /* Responsive safeguards across mobile, tablet, and desktop */
+.site-title {
+  gap: 0.5rem;
+  min-inline-size: 0;
+}
+
+.site-title img {
+  max-block-size: 2rem;
+  inline-size: auto;
+  flex-shrink: 0;
+}
+
 .sl-markdown-content {
   overflow-wrap: anywhere;
 }

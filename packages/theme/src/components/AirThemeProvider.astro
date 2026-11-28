@@ -1,0 +1,21 @@
+---
+---
+
+{/* Defaults to light mode and stays synced with AirLayout's color-scheme preference. */}
+<script is:inline>
+  window.StarlightThemeProvider = (() => {
+    const stored =
+      typeof localStorage !== 'undefined'
+        ? localStorage.getItem('starlight-theme') || localStorage.getItem('color-scheme')
+        : null;
+    const theme = stored === 'dark' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem('starlight-theme', theme);
+      localStorage.setItem('color-scheme', theme);
+    } catch {}
+    return {
+      updatePickers() {},
+    };
+  })();
+</script>

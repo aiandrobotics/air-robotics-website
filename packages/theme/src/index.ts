@@ -4,17 +4,23 @@ export interface AirNavItem {
 }
 
 export const AIR_BRAND = {
-  name: 'AIR',
-  fullName: 'Air Robotics',
+  name: 'AIR Robotics',
+  fullName: 'AIR Robotics',
+  legalName: 'AIR Systems LLC',
   domain: 'https://air-robotics.ai',
   contactEmail: 'contact@air-robotics.ai',
   githubOrgUrl: 'https://github.com/aiandrobotics',
-  tagline: 'Dream Big. Build Robots. Create Moonshots.',
+  mobileApp: {
+    iosUrl: 'https://apps.apple.com/app/air-robotics',
+    androidUrl: 'https://play.google.com/store/apps/details?id=ai.airrobotics.app',
+  },
+  tagline: 'AI & Robotics, Built in the Open',
 } as const;
 
 export const AIR_NAV_ITEMS: readonly AirNavItem[] = [
   { label: 'Robots', href: '/robots/' },
   { label: 'Docs', href: '/docs/' },
+  { label: 'Store', href: '/store/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
 ] as const;
@@ -39,6 +45,11 @@ export function createAirStarlightConfig(options: AirStarlightOptions) {
   return {
     title,
     description,
+    favicon: '/favicon-32x32.png',
+    logo: {
+      src: '@air-robotics/docs-theme/logo.webp',
+      alt: `${AIR_BRAND.fullName} logo`,
+    },
     social: [
       {
         icon: 'github' as const,
@@ -46,6 +57,11 @@ export function createAirStarlightConfig(options: AirStarlightOptions) {
         href: githubUrl,
       },
     ],
+    components: {
+      Header: '@air-robotics/docs-theme/AirStarlightHeader.astro',
+      ThemeProvider: '@air-robotics/docs-theme/AirThemeProvider.astro',
+      MobileMenuFooter: '@air-robotics/docs-theme/AirStarlightMobileFooter.astro',
+    },
     customCss: ['@air-robotics/docs-theme/starlight.css', ...customCss],
     sidebar,
   };

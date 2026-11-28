@@ -1,4 +1,6 @@
 ---
+import logoPng from '../assets/logo.png';
+import logoWebp from '../assets/logo.webp';
 import { AIR_BRAND, AIR_NAV_ITEMS, type AirNavItem } from '../index';
 
 export interface Props {
@@ -12,9 +14,23 @@ const currentYear = new Date().getFullYear();
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-brand">
-      <a href="/" class="brand-mark">{AIR_BRAND.name}</a>
+      <a href="/" class="brand-link" aria-label={`${AIR_BRAND.fullName} home`}>
+        <picture>
+          <source srcset={logoWebp.src} type="image/webp" />
+          <img
+            src={logoPng.src}
+            alt=""
+            width="28"
+            height="28"
+            loading="lazy"
+            decoding="async"
+            class="brand-logo"
+          />
+        </picture>
+        <span class="brand-mark">{AIR_BRAND.name}</span>
+      </a>
       <p class="footer-copy">
-        © {currentYear} {AIR_BRAND.fullName}. Building the future of open-source robotics.
+        © {currentYear} {AIR_BRAND.legalName}. {AIR_BRAND.tagline}.
       </p>
     </div>
 

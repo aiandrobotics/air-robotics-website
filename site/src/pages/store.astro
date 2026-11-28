@@ -1,0 +1,37 @@
+---
+import { AIR_BRAND } from '@air-robotics/docs-theme';
+import AirLayout from '@air-robotics/docs-theme/AirLayout.astro';
+---
+
+<AirLayout
+  title={`Store | ${AIR_BRAND.fullName}`}
+  description="Parts, hardware kits, and support for AIR Robotics open source robots. Coming soon."
+  currentPath="/store/"
+>
+  <section class="page-hero">
+    <div class="container hero-inner">
+      <span class="status-pill">Coming Soon</span>
+      <h1 class="page-title">AIR Robotics Store</h1>
+      <p class="hero-subtitle">
+        Parts, ready to build kits, and optional support for Fabrica and future open source robots
+        are on the way.
+      </p>
+      <div class="hero-actions">
+        <a href="/docs/" class="btn btn-primary">Explore Free Docs</a>
+        <a href="/contact/" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="promise-strip">
+        <h2 class="promise-title">Free forever.</h2>
+        <p class="promise-text">
+          Every design, model, line of code, and guide is open source. You only pay for parts,
+          kits, and help when you want it.
+        </p>
+      </div>
+    </div>
+  </section>
+</AirLayout>
