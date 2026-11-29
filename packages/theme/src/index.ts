@@ -69,6 +69,7 @@ export function createAirStarlightConfig(options: AirStarlightOptions) {
       MobileMenuFooter: '@air-robotics/docs-theme/AirStarlightMobileFooter.astro',
     },
     customCss: ['@air-robotics/docs-theme/starlight.css', ...customCss],
+    tableOfContents: false,
     sidebar,
   };
 }
