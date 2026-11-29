@@ -10,6 +10,7 @@ site/.astro/
 # Synced multi-repo robot docs & generated files
 site/src/content/docs/docs/*/
 site/src/components/
+site/src/scripts/
 site/src/assets/
 site/public/robots/
 site/src/generated/

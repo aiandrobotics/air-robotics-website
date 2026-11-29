@@ -11,6 +11,7 @@ const REPO_ROOT = path.resolve(__dirname, '..');
 const SITE_DIR = path.join(REPO_ROOT, 'site');
 const DOCS_MOUNT_ROOT = path.join(SITE_DIR, 'src', 'content', 'docs', 'docs');
 const COMPONENTS_MOUNT_ROOT = path.join(SITE_DIR, 'src', 'components');
+const SCRIPTS_MOUNT_ROOT = path.join(SITE_DIR, 'src', 'scripts');
 const SRC_ASSETS_MOUNT_ROOT = path.join(SITE_DIR, 'src', 'assets');
 const PUBLIC_ROBOTS_ROOT = path.join(SITE_DIR, 'public', 'robots');
 const GENERATED_DIR = path.join(SITE_DIR, 'src', 'generated');
@@ -46,6 +47,7 @@ function cleanSyncedDirectories() {
     }
   }
   fs.rmSync(COMPONENTS_MOUNT_ROOT, { recursive: true, force: true });
+  fs.rmSync(SCRIPTS_MOUNT_ROOT, { recursive: true, force: true });
   fs.rmSync(SRC_ASSETS_MOUNT_ROOT, { recursive: true, force: true });
   fs.rmSync(PUBLIC_ROBOTS_ROOT, { recursive: true, force: true });
 }
@@ -168,6 +170,12 @@ function syncRobot(robot, manifestDir, { useLocal = false } = {}) {
     if (fs.existsSync(sourceComponentsDir)) {
       fs.mkdirSync(COMPONENTS_MOUNT_ROOT, { recursive: true });
       fs.cpSync(sourceComponentsDir, COMPONENTS_MOUNT_ROOT, { recursive: true });
+    }
+
+    const sourceScriptsDir = path.join(sourceRoot, 'docs', 'src', 'scripts');
+    if (fs.existsSync(sourceScriptsDir)) {
+      fs.mkdirSync(SCRIPTS_MOUNT_ROOT, { recursive: true });
+      fs.cpSync(sourceScriptsDir, SCRIPTS_MOUNT_ROOT, { recursive: true });
     }
 
     const sourceSrcAssetsDir = path.join(sourceRoot, 'docs', 'src', 'assets');
