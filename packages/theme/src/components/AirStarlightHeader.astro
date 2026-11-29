@@ -341,12 +341,16 @@ const isCurrent = (href: string): boolean => {
     color: var(--fg);
   }
 
-  .air-sl-github {
+  .air-sl-github,
+  .air-sl-theme-toggle,
+  .air-sl-actions :global(air-app-download) {
     display: none;
   }
 
   @media (min-width: 50rem) {
-    .air-sl-github {
+    .air-sl-github,
+    .air-sl-theme-toggle,
+    .air-sl-actions :global(air-app-download) {
       display: inline-flex;
     }
   }

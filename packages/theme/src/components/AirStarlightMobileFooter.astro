@@ -44,9 +44,51 @@ const isCurrent = (href: string): boolean => {
           GitHub ↗
         </a>
       </li>
+      <li>
+        <button
+          type="button"
+          class="air-sl-mobile-nav-link air-sl-mobile-action"
+          data-mobile-open-app
+        >
+          Get the {AIR_BRAND.name} App
+        </button>
+      </li>
+      <li>
+        <button
+          type="button"
+          class="air-sl-mobile-nav-link air-sl-mobile-action"
+          data-mobile-toggle-theme
+        >
+          Switch Theme
+        </button>
+      </li>
     </ul>
   </nav>
 </div>
+
+<script>
+  const initMobileFooterActions = () => {
+    document.querySelectorAll<HTMLButtonElement>('[data-mobile-open-app]').forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        const dialog = document.querySelector<HTMLDialogElement>('air-app-download dialog');
+        if (dialog && !dialog.open) dialog.showModal();
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-mobile-toggle-theme]').forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        document.getElementById('air-sl-theme-toggle')?.click();
+      });
+    });
+  };
+
+  initMobileFooterActions();
+  document.addEventListener('astro:after-swap', initMobileFooterActions);
+</script>
 
 <style>
   .air-sl-mobile-footer {
@@ -66,13 +108,19 @@ const isCurrent = (href: string): boolean => {
   .air-sl-mobile-nav-link {
     display: flex;
     align-items: center;
+    width: 100%;
     min-block-size: 2.5rem;
     padding-inline: 0.75rem;
     border-radius: 0.625rem;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
     font-size: 0.9375rem;
     font-weight: 600;
     color: var(--fg);
+    text-align: left;
     text-decoration: none;
+    cursor: pointer;
     transition: background-color 0.2s ease, color 0.2s ease;
   }
 

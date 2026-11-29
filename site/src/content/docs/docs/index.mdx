@@ -1,16 +1,37 @@
 ---
 title: Air Robotics Documentation
-description: Overview of the Air Robotics unified documentation hub.
+description: Complete build guides, CAD downloads, electronics schematics, firmware, and mobile app docs for Air Robotics open-source robots.
 ---
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-Welcome to the **Air Robotics** documentation hub at [air-robotics.ai](https://air-robotics.ai).
+Welcome to the **Air Robotics** documentation hub. Everything here — CAD designs, BOMs, wiring diagrams, ESP-IDF firmware, and mobile app guides — is free and open source.
 
-This sample documentation page verifies that **Astro** and **Starlight** build cleanly together in Phase 1.
+## Robot Build Guides
 
-## What's Coming Next
+<CardGrid>
+  <LinkCard
+    title="Fabrica — Cloth Folding Robot"
+    description="Modular 3D-printed folding grid with MG996R servos, ESP32-S3, 4 configurable buttons, and BLE phone app."
+    href="/docs/fabrica/"
+  />
+  <LinkCard
+    title="Explore All Robots"
+    description="Browse active and upcoming open-source robots in the Air Robotics catalog."
+    href="/robots/"
+  />
+</CardGrid>
 
-- **AWS & CI/CD** (Phases 2–3): Automated Terraform provisioning and GitHub Actions deployment from `dev.air-robotics.ai` to `air-robotics.ai`.
-- **Shared Theme & Full Website** (Phase 4): Reusable `@air-robotics/docs-theme`, Company/About/Contact pages, and full robot catalog.
-- **Standalone Robot Docs** (Phases 5–7): Manifest-driven aggregation bringing standalone robot documentation—starting with **Fabrica**—directly into this portal.
+## Resources & Help
 
-[Back to Home](/)
+<CardGrid>
+  <LinkCard
+    title="Store (Coming Soon)"
+    description="Parts and ready-to-build kits are on the way. All docs and 3D files remain free forever."
+    href="/store/"
+  />
+  <LinkCard
+    title="Get Help — 1-Hour Video Call ($55)"
+    description="Stuck on 3D printing, wiring, or firmware? Book a 1-on-1 video call with the team."
+    href="/contact/"
+  />
+</CardGrid>

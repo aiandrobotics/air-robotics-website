@@ -173,7 +173,59 @@ const isCurrent = (href: string): boolean => {
             GitHub ↗
           </a>
         </li>
+        <li>
+          <button type="button" class="mobile-nav-link mobile-nav-action" data-mobile-open-app>
+            Get the {AIR_BRAND.name} App
+          </button>
+        </li>
+        <li>
+          <button type="button" class="mobile-nav-link mobile-nav-action" data-mobile-toggle-theme>
+            Switch Theme
+          </button>
+        </li>
       </ul>
     </div>
   </nav>
 </header>
+
+<script>
+  const initMobileHeaderActions = () => {
+    document.querySelectorAll<HTMLButtonElement>('[data-mobile-open-app]').forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        const dialog = document.querySelector<HTMLDialogElement>('air-app-download dialog');
+        if (dialog && !dialog.open) dialog.showModal();
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-mobile-toggle-theme]').forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        document.getElementById('theme-toggle')?.click();
+      });
+    });
+  };
+
+  initMobileHeaderActions();
+  document.addEventListener('astro:after-swap', initMobileHeaderActions);
+</script>
+
+<style>
+  @media (max-width: 49.999rem) {
+    .header-actions :global(air-app-download),
+    .header-actions .theme-toggle {
+      display: none;
+    }
+  }
+
+  .mobile-nav-action {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+</style>

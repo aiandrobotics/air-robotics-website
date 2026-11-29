@@ -4,8 +4,10 @@ robots:
     status: Active
     tagline: Smart open-source cloth folding robot built for $80–$150.
     summary: >-
-      Automated garment folding robot using modular 3D-printed hinged panels,
-      ESP32-S3 FreeRTOS firmware, PCA9685 servo actuation, and BLE mobile control.
+      Modular open-source garment folding robot. Snap together your own grid
+      of hinged 3D-printed panels (up to 16 MG996R servo channels), configure the
+      layout in the phone app, and program each of the 4 physical buttons with
+      custom folding routines.
     repo: https://github.com/aiandrobotics/fabrica
     ref: main
     localPath: ../../fabrica/fabrica
@@ -13,6 +15,8 @@ robots:
     assetsPath: docs/public
     syncEnabled: true
     highlights:
+      - Configure your own grid size & motorized panel layout (up to 16 servo channels)
+      - 4 configurable physical buttons — program each button with its own folding routine
       - 8–12 second folding cycle with parallel servo sweeps
       - Parametric FreeCAD 3D-printable modular chassis
       - ESP-IDF v6.0.2 dual-core firmware (880/880 tests passing) & BLE app control
