@@ -196,8 +196,50 @@ const isCurrent = (href: string): boolean => {
     sync();
   };
 
-  initSidebarToggle();
-  document.addEventListener('astro:after-swap', initSidebarToggle);
+  const enforceExternalLinksNewTab = () => {
+    document.querySelectorAll<HTMLAnchorElement>('a[href^="http"]').forEach((link) => {
+      try {
+        const url = new URL(link.href, window.location.href);
+        if (url.origin !== window.location.origin) {
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+        }
+      } catch {
+        // Ignore malformed URLs
+      }
+    });
+  };
+
+  const initTableCards = () => {
+    document.querySelectorAll<HTMLTableElement>('.sl-markdown-content table').forEach((table) => {
+      if (table.dataset.fabCards === '1') return;
+      table.dataset.fabCards = '1';
+      const headers = Array.from(table.querySelectorAll('thead th')).map((th) =>
+        (th.textContent ?? '').trim(),
+      );
+      table.querySelectorAll('tbody tr').forEach((tr) => {
+        Array.from(tr.children).forEach((cell, idx) => {
+          const label = headers[idx];
+          if (
+            cell instanceof HTMLElement &&
+            label &&
+            label.toLowerCase() !== 'role & print orientation'
+          ) {
+            cell.dataset.label = label;
+          }
+        });
+      });
+    });
+  };
+
+  const initStarlightEnhancements = () => {
+    initSidebarToggle();
+    enforceExternalLinksNewTab();
+    initTableCards();
+  };
+
+  initStarlightEnhancements();
+  document.addEventListener('astro:after-swap', initStarlightEnhancements);
 </script>
 
 <style>
