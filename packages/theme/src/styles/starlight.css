@@ -21,6 +21,11 @@
   --border: #1b2c4d;
   --accent: #22d3ee;
   --accent-soft: rgb(34 211 238 / 0.16);
+
+  /* Shared card & surface tokens for docs tables and components */
+  --fab-surface: rgba(255, 255, 255, 0.035);
+  --fab-surface-hover: rgba(255, 255, 255, 0.07);
+  --fab-subtle-border: rgba(255, 255, 255, 0.08);
 }
 
 :root[data-theme="light"] {
@@ -41,6 +46,10 @@
   --border: #dbe7f3;
   --accent: #0284c7;
   --accent-soft: rgb(2 132 199 / 0.12);
+
+  --fab-surface: rgba(0, 0, 0, 0.025);
+  --fab-surface-hover: rgba(0, 0, 0, 0.05);
+  --fab-subtle-border: rgba(0, 0, 0, 0.08);
 }
 
 /* Match frosted-glass header bar across docs and marketing pages */
@@ -74,11 +83,111 @@ header.header {
   height: auto;
 }
 
+/* Card grid layout for all markdown tables (up to 3 cards across on desktop, stacking cleanly on tablet/mobile) */
 .sl-markdown-content table {
+  display: block !important;
+  width: 100% !important;
+  max-inline-size: 100% !important;
+  border: none;
+  background: transparent;
+  overflow: visible !important;
+  margin: 1.25rem 0;
+}
+
+.sl-markdown-content thead {
+  display: none;
+}
+
+.sl-markdown-content tbody {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+.sl-markdown-content tbody tr {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0.95rem 1.05rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--fab-subtle-border);
+  background: var(--fab-surface);
+  min-width: 0;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.sl-markdown-content tbody tr:hover {
+  background: var(--fab-surface-hover);
+}
+
+.sl-markdown-content tbody td {
+  display: block !important;
+  width: 100%;
+  padding: 0.5rem 0 !important;
+  border: none !important;
+  border-bottom: 1px solid var(--fab-subtle-border) !important;
+  text-align: start;
+  white-space: normal;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.sl-markdown-content tbody td:first-child {
+  padding-top: 0 !important;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--sl-color-white);
+}
+
+.sl-markdown-content tbody td:first-child::before,
+.sl-markdown-content tbody tr:has(> td:nth-child(2):last-child) td:nth-child(2)::before {
+  display: none;
+}
+
+.sl-markdown-content tbody td:last-child {
+  border-bottom: none !important;
+  padding-bottom: 0 !important;
+}
+
+.sl-markdown-content tbody td::before {
+  content: attr(data-label);
   display: block;
-  max-inline-size: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  margin-bottom: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--sl-color-gray-3);
+}
+
+.sl-markdown-content tbody td:not([data-label])::before {
+  display: none;
+}
+
+.sl-markdown-content tbody td .fab-3d-btn,
+.sl-markdown-content tbody td .fab-dl {
+  max-width: 100%;
+}
+
+/* Responsive 2-column video grid on desktop, 1-column on mobile */
+.fab-video-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem;
+  margin: 1.25rem 0;
+}
+
+@media (min-width: 48rem) {
+  .fab-video-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+.fab-video-grid .fab-video {
+  margin: 0;
+  max-width: 100%;
 }
 
 .sl-markdown-content pre {
