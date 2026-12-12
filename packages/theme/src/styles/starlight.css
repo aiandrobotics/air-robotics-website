@@ -190,12 +190,83 @@ header.header {
   max-width: 100%;
 }
 
+/* Low-divider layout & modern sidebar/card/aside polish */
+.content-panel {
+  border-top: none !important;
+}
+
+.sidebar-pane {
+  border-inline-end: none !important;
+}
+
+.right-sidebar {
+  border-inline-start: none !important;
+}
+
+.sidebar-content a,
+.right-sidebar-panel a {
+  border-radius: 0.45rem;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.sidebar-content a:hover,
+.right-sidebar-panel a:hover {
+  background-color: var(--fab-surface-hover);
+}
+
+.sidebar-content summary {
+  border-radius: 0.45rem;
+  font-weight: 600;
+}
+
+.sl-link-card,
+.card,
+.pagination-links a {
+  border-radius: 0.85rem !important;
+  border: 1px solid var(--fab-subtle-border) !important;
+  background: var(--fab-surface) !important;
+  box-shadow: none !important;
+  transition: transform 160ms ease, border-color 160ms ease, background-color 160ms ease !important;
+}
+
+.sl-link-card:hover,
+.pagination-links a:hover {
+  transform: translateY(-2px);
+  border-color: var(--sl-color-accent) !important;
+  background: var(--fab-surface-hover) !important;
+}
+
+.starlight-aside {
+  border-radius: 0.75rem !important;
+  border: 1px solid var(--fab-subtle-border) !important;
+  border-inline-start-width: 3px !important;
+}
+
+/* Modern code blocks, inline code & headings */
 .sl-markdown-content pre {
   max-inline-size: 100%;
   overflow-x: auto;
 }
 
-/* Collapsible left sidebar + full-right "On this page" TOC for wide middle content */
+.sl-markdown-content pre,
+.expressive-code .frame {
+  border-radius: 0.75rem !important;
+  border: 1px solid var(--fab-subtle-border) !important;
+}
+
+.sl-markdown-content :not(pre) > code {
+  border-radius: 0.35rem;
+  padding: 0.15em 0.4em;
+  border: 1px solid var(--fab-subtle-border);
+}
+
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3 {
+  letter-spacing: -0.015em;
+}
+
+/* Collapsible left sidebar + wide content layout matching standalone robot docs */
 :root {
   --air-toc-width: 14rem;
 }
@@ -203,12 +274,12 @@ header.header {
 @media (min-width: 50rem) {
   :root {
     --sl-sidebar-width: 16.5rem;
-    --sl-content-width: 64rem;
+    --sl-content-width: min(92rem, 100%);
+    --sl-content-pad-x: clamp(1.25rem, 2.5vw, 2.5rem);
   }
 
   html[data-sidebar-collapsed="true"] {
     --sl-sidebar-width: 0px;
-    --sl-content-width: 74rem;
   }
 
   html[data-sidebar-collapsed="true"] .sidebar-pane {
@@ -227,13 +298,77 @@ header.header {
   .main-frame {
     transition: padding-inline-start 180ms ease;
   }
+
+  [data-has-sidebar] .main-pane {
+    --sl-content-margin-inline: 0 auto;
+  }
+
+  html[data-sidebar-collapsed="true"] .main-pane {
+    --sl-content-margin-inline: auto;
+  }
 }
 
 @media (min-width: 72rem) {
+  .right-sidebar-container {
+    width: var(--air-toc-width) !important;
+    flex: 0 0 var(--air-toc-width);
+  }
+
+  .right-sidebar {
+    width: var(--air-toc-width) !important;
+  }
+
+  .right-sidebar-panel .sl-container {
+    width: calc(var(--air-toc-width) - 2 * var(--sl-sidebar-pad-x)) !important;
+  }
+
   [data-has-sidebar] .main-pane {
     width: auto !important;
     flex: 1 1 0%;
     min-width: 0;
-    --sl-content-margin-inline: auto;
   }
+}
+
+/* 3-column card grid on robot landing pages */
+@media (min-width: 50rem) {
+  .fab-grid-3col .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 1rem !important;
+  }
+}
+
+/* Prominent, high-contrast Starlight Tabs */
+starlight-tabs .tablist-wrapper {
+  overflow: visible;
+}
+
+starlight-tabs [role="tablist"] {
+  gap: 0.65rem;
+  border-bottom: none !important;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+starlight-tabs [role="tab"] {
+  padding: 0.65rem 1.35rem !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  border-radius: 0.65rem !important;
+  border: 2px solid var(--sl-color-gray-5) !important;
+  background: var(--fab-surface) !important;
+  color: var(--sl-color-text) !important;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform
+    150ms ease;
+}
+
+starlight-tabs [role="tab"]:not([aria-selected="true"]):hover {
+  border-color: var(--sl-color-accent) !important;
+  background: var(--sl-color-accent-low) !important;
+}
+
+starlight-tabs [role="tab"][aria-selected="true"] {
+  background: var(--sl-color-accent) !important;
+  border-color: var(--sl-color-accent) !important;
+  color: var(--sl-color-text-invert) !important;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--sl-color-accent) 28%, transparent);
 }
