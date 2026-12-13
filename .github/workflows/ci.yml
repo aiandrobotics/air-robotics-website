@@ -27,11 +27,11 @@ jobs:
     name: Site Lint, Check & Build
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: pnpm
@@ -68,9 +68,9 @@ jobs:
     name: Terraform Format & Validate
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: hashicorp/setup-terraform@v3
+      - uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: '1.11.4'
 
@@ -94,7 +94,7 @@ jobs:
       id-token: write
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -114,14 +114,14 @@ jobs:
 
       - name: Configure AWS credentials (OIDC read-only plan role)
         if: steps.changes.outputs.infra == 'true' && vars.AWS_PLAN_ROLE_ARN != '' && vars.TF_STATE_BUCKET != ''
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ vars.AWS_PLAN_ROLE_ARN }}
           aws-region: us-east-1
 
       - name: Setup Terraform
         if: steps.changes.outputs.infra == 'true' && vars.AWS_PLAN_ROLE_ARN != '' && vars.TF_STATE_BUCKET != ''
-        uses: hashicorp/setup-terraform@v3
+        uses: hashicorp/setup-terraform@v4
         with:
           terraform_version: '1.11.4'
 
