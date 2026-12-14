@@ -19,6 +19,7 @@
     "./AirAppDownload.astro": "./src/components/AirAppDownload.astro",
     "./AirStarlightHeader.astro": "./src/components/AirStarlightHeader.astro",
     "./AirThemeProvider.astro": "./src/components/AirThemeProvider.astro",
+    "./AirStarlightMobileMenuToggle.astro": "./src/components/AirStarlightMobileMenuToggle.astro",
     "./AirStarlightMobileFooter.astro": "./src/components/AirStarlightMobileFooter.astro"
   },
   "scripts": {

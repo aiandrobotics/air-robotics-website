@@ -66,6 +66,7 @@ export function createAirStarlightConfig(options: AirStarlightOptions) {
     components: {
       Header: '@air-robotics/docs-theme/AirStarlightHeader.astro',
       ThemeProvider: '@air-robotics/docs-theme/AirThemeProvider.astro',
+      MobileMenuToggle: '@air-robotics/docs-theme/AirStarlightMobileMenuToggle.astro',
       MobileMenuFooter: '@air-robotics/docs-theme/AirStarlightMobileFooter.astro',
     },
     customCss: ['@air-robotics/docs-theme/starlight.css', ...customCss],
