@@ -131,7 +131,7 @@ Step 1: Assemble the Pilot Bot frame.
     const indexHtmlPath = path.join(DIST_DIR, 'docs', 'pilot-bot', 'index.html');
     const setupHtmlPath = path.join(DIST_DIR, 'docs', 'pilot-bot', 'setup', 'index.html');
     const assetPath = path.join(DIST_DIR, 'robots', 'pilot-bot', 'spec.txt');
-    const catalogHtmlPath = path.join(DIST_DIR, 'robots', 'index.html');
+    const homeHtmlPath = path.join(DIST_DIR, 'index.html');
 
     assert.ok(fs.existsSync(indexHtmlPath), 'Expected /docs/pilot-bot/index.html to be built');
     assert.ok(
@@ -143,13 +143,9 @@ Step 1: Assemble the Pilot Bot frame.
     const indexHtml = fs.readFileSync(indexHtmlPath, 'utf8');
     assert.match(indexHtml, /Pilot Bot Overview/, 'Expected synced doc content in HTML output');
 
-    const catalogHtml = fs.readFileSync(catalogHtmlPath, 'utf8');
-    assert.match(catalogHtml, /Pilot Bot/, 'Expected Pilot Bot in /robots/ catalog');
-    assert.match(
-      catalogHtml,
-      /\/docs\/pilot-bot\//,
-      'Expected link to /docs/pilot-bot/ in catalog',
-    );
+    const homeHtml = fs.readFileSync(homeHtmlPath, 'utf8');
+    assert.match(homeHtml, /Pilot Bot/, 'Expected Pilot Bot on home page');
+    assert.match(homeHtml, /\/docs\/pilot-bot\//, 'Expected link to /docs/pilot-bot/ on home page');
 
     console.log('[test-aggregation] End-to-end fixture aggregation test passed.');
   } finally {

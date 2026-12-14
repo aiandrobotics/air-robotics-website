@@ -10,6 +10,7 @@
     },
     "./tokens.css": "./src/styles/tokens.css",
     "./starlight.css": "./src/styles/starlight.css",
+    "./logo.svg": "./src/assets/logo.svg",
     "./logo.webp": "./src/assets/logo.webp",
     "./logo.png": "./src/assets/logo.png",
     "./AirLayout.astro": "./src/components/AirLayout.astro",

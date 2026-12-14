@@ -12,10 +12,18 @@ export interface Props {
 
 const { currentPath = '/', navItems = AIR_NAV_ITEMS } = Astro.props;
 
-const isCurrent = (href: string): boolean => {
+const matchesNav = (href: string): boolean => {
   if (href === '/') return currentPath === '/';
-  return currentPath === href || currentPath.startsWith(href);
+  if (currentPath === href || currentPath.startsWith(href)) return true;
+  if (href === '/fabrica/' && currentPath.startsWith('/docs/fabrica/')) return true;
+  return false;
 };
+
+const activeHref = navItems
+  .filter((item) => matchesNav(item.href))
+  .sort((a, b) => b.href.length - a.href.length)[0]?.href;
+
+const isCurrent = (href: string): boolean => href === activeHref;
 ---
 
 <header class="site-header">
@@ -58,7 +66,7 @@ const isCurrent = (href: string): boolean => {
 
     <div class="header-actions">
       <AirSearch />
-      <AirAppDownload />
+      <AirAppDownload currentPath={currentPath} />
 
       <button
         type="button"
@@ -174,9 +182,13 @@ const isCurrent = (href: string): boolean => {
           </a>
         </li>
         <li>
-          <button type="button" class="mobile-nav-link mobile-nav-action" data-mobile-open-app>
+          <a
+            href={AIR_BRAND.mobileApp.pageHref}
+            class="mobile-nav-link"
+            aria-current={currentPath.startsWith(AIR_BRAND.mobileApp.pageHref) ? 'page' : undefined}
+          >
             Get the {AIR_BRAND.name} App
-          </button>
+          </a>
         </li>
         <li>
           <button type="button" class="mobile-nav-link mobile-nav-action" data-mobile-toggle-theme>
@@ -190,15 +202,6 @@ const isCurrent = (href: string): boolean => {
 
 <script>
   const initMobileHeaderActions = () => {
-    document.querySelectorAll<HTMLButtonElement>('[data-mobile-open-app]').forEach((btn) => {
-      if (btn.dataset.bound === 'true') return;
-      btn.dataset.bound = 'true';
-      btn.addEventListener('click', () => {
-        const dialog = document.querySelector<HTMLDialogElement>('air-app-download dialog');
-        if (dialog && !dialog.open) dialog.showModal();
-      });
-    });
-
     document.querySelectorAll<HTMLButtonElement>('[data-mobile-toggle-theme]').forEach((btn) => {
       if (btn.dataset.bound === 'true') return;
       btn.dataset.bound = 'true';
@@ -214,7 +217,7 @@ const isCurrent = (href: string): boolean => {
 
 <style>
   @media (max-width: 49.999rem) {
-    .header-actions :global(air-app-download),
+    .header-actions :global(.air-app-trigger),
     .header-actions .theme-toggle {
       display: none;
     }

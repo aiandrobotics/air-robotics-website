@@ -59,10 +59,11 @@ jobs:
       - name: Verify expected static outputs
         run: |
           test -f site/dist/index.html
-          test -f site/dist/robots/index.html
+          test -f site/dist/fabrica/index.html
           test -f site/dist/about/index.html
           test -f site/dist/contact/index.html
-          test -f site/dist/docs/index.html
+          test -f site/dist/store/index.html
+          test -f site/dist/docs/fabrica/index.html
 
   terraform:
     name: Terraform Format & Validate

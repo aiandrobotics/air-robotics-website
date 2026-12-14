@@ -1,0 +1,502 @@
+---
+import { Image } from 'astro:assets';
+import { AIR_BRAND } from '@air-robotics/docs-theme';
+import AirLayout from '@air-robotics/docs-theme/AirLayout.astro';
+import type { ImageMetadata } from 'astro';
+import appArrangementImg from '../../assets/app/app-arrangement.png';
+import appCalibratorImg from '../../assets/app/app-calibrator.png';
+import appControlImg from '../../assets/app/app-control.png';
+import appSequencerImg from '../../assets/app/app-sequencer.png';
+
+interface RobotAppScreen {
+  name: string;
+  title: string;
+  description: string;
+  image: ImageMetadata;
+  alt: string;
+}
+
+interface RobotAppShowcase {
+  slug: string;
+  name: string;
+  tagline: string;
+  pageHref: string;
+  guideHref: string;
+  screens: readonly RobotAppScreen[];
+}
+
+const robotShowcases: readonly RobotAppShowcase[] = [
+  {
+    slug: 'fabrica',
+    name: 'Fabrica',
+    tagline: 'Modular Garment Folding Robot',
+    pageHref: '/fabrica/',
+    guideHref: '/docs/fabrica/app/pair-and-control/',
+    screens: [
+      {
+        name: 'Control',
+        title: 'Instant wireless control',
+        description:
+          'Live BLE connection status, Identify & Home All quick actions, 4 customizable Preset Buttons, and instant Emergency Stop.',
+        image: appControlImg,
+        alt: 'Fabrica Control tab in the AIR Robotics mobile app showing live BLE status, presets, and emergency stop',
+      },
+      {
+        name: 'Arrangement',
+        title: 'Map any modular grid',
+        description:
+          'Configure rows and columns, then assign each panel as Motorized (Channel 1–16), Follower, or Base to match your physical build.',
+        image: appArrangementImg,
+        alt: 'Fabrica Arrangement tab in the AIR Robotics mobile app showing grid size and panel channel assignments',
+      },
+      {
+        name: 'Sequencer',
+        title: 'Program routines, save offline',
+        description:
+          'Build up to 16-step folding routines, preview them live on your robot, and save directly to the 4 physical buttons in flash.',
+        image: appSequencerImg,
+        alt: 'Fabrica Sequencer tab in the AIR Robotics mobile app showing step list and Save to Button controls',
+      },
+      {
+        name: 'Calibrator',
+        title: 'Precision servo tuning',
+        description:
+          'Live 0°–180° manual jog sliders for all 16 servo channels alongside 10 Hz telemetry, RSSI, heap, and fault diagnostics.',
+        image: appCalibratorImg,
+        alt: 'Fabrica Calibrator tab in the AIR Robotics mobile app showing manual jog sliders for servo channels',
+      },
+    ],
+  },
+];
+
+const hasMultipleRobots = robotShowcases.length > 1;
+---
+
+<AirLayout
+  title={`Download the App | ${AIR_BRAND.fullName}`}
+  description="Download the AIR Robotics mobile app for Android and iOS to connect, calibrate, control, and program your open-source robots."
+  currentPath="/app/"
+>
+  <section class="app-hero">
+    <div class="container app-hero-inner">
+      <p class="section-kicker">Android &amp; iOS</p>
+      <h1 class="app-hero-title">
+        Get the {AIR_BRAND.name}
+        <span class="hero-gradient">Mobile App.</span>
+      </h1>
+      <p class="app-hero-subtitle">
+        One open-source app for every AIR Robotics machine — connect, calibrate, control, and
+        program your robots from anywhere.
+      </p>
+
+      <div class="download-grid" aria-label="App download platforms">
+        <a
+          href={AIR_BRAND.mobileApp.androidUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="download-card"
+        >
+          <span class="download-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M3.609 1.814 13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.33V3.144c0-.517.224-.998.609-1.33Zm10.89 10.893 2.302 2.302-10.937 6.333 8.635-8.635Zm3.199-3.198 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491ZM5.864 2.658 16.8 8.99l-2.302 2.302-8.634-8.634Z"
+              ></path>
+            </svg>
+          </span>
+          <span class="download-copy">
+            <span class="download-kicker">Get it on</span>
+            <span class="download-title">Google Play</span>
+            <span class="download-meta">Android 8.0+ (API 26+)</span>
+          </span>
+          <span class="download-arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a
+          href={AIR_BRAND.mobileApp.iosUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="download-card"
+        >
+          <span class="download-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.71-1.15 1.86-1 2.97 1.08.08 2.16-.54 2.82-1.34Z"
+              ></path>
+            </svg>
+          </span>
+          <span class="download-copy">
+            <span class="download-kicker">Download on the</span>
+            <span class="download-title">App Store</span>
+            <span class="download-meta">iOS 14.0+ (iPhone &amp; iPad)</span>
+          </span>
+          <span class="download-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <p class="download-note">
+        Want to build from source? See the{' '}
+        <a href="/docs/fabrica/developers/mobile-app/">developer setup guide</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section section-surface" data-robot-screens-root>
+    <div class="container">
+      <div class="section-header section-header-compact">
+        <p class="section-kicker">Screens by Robot</p>
+        <h2 class="section-title">Tailored interfaces for every robot.</h2>
+        <p class="section-description">
+          Each robot exposes its own controls, calibration tools, and workflows in the app.
+        </p>
+      </div>
+
+      {
+        hasMultipleRobots && (
+          <div class="robot-tabs" role="tablist" aria-label="Select robot app screens">
+            {robotShowcases.map((robot, idx) => (
+              <button
+                type="button"
+                role="tab"
+                id={`robot-tab-${robot.slug}`}
+                class="robot-tab-btn"
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                aria-controls={`robot-panel-${robot.slug}`}
+                data-robot-tab={robot.slug}
+              >
+                {robot.name}
+              </button>
+            ))}
+          </div>
+        )
+      }
+
+      {
+        robotShowcases.map((robot, idx) => (
+          <div
+            id={`robot-panel-${robot.slug}`}
+            role={hasMultipleRobots ? 'tabpanel' : undefined}
+            aria-labelledby={hasMultipleRobots ? `robot-tab-${robot.slug}` : undefined}
+            hidden={hasMultipleRobots && idx !== 0}
+            class="robot-showcase-panel"
+            data-robot-panel={robot.slug}
+          >
+            <div class="robot-panel-header">
+              <div class="robot-panel-meta">
+                <h3 class="robot-panel-title">{robot.name}</h3>
+                <span class="robot-panel-tagline">{robot.tagline}</span>
+              </div>
+              <div class="robot-panel-links">
+                <a href={robot.guideHref} class="robot-panel-link">
+                  Pairing Guide ›
+                </a>
+                <a href={robot.pageHref} class="robot-panel-link">
+                  Explore {robot.name} ›
+                </a>
+              </div>
+            </div>
+
+            <div class="screens-grid">
+              {robot.screens.map((screen) => (
+                <article class="card screen-card">
+                  <div class="screen-frame">
+                    <Image
+                      src={screen.image}
+                      alt={screen.alt}
+                      widths={[360, 640]}
+                      sizes="(min-width: 64rem) 240px, (min-width: 40rem) 42vw, 85vw"
+                      loading="lazy"
+                      class="screen-img"
+                    />
+                  </div>
+                  <div class="screen-body">
+                    <span class="screen-badge">{screen.name}</span>
+                    <h4 class="card-title">{screen.title}</h4>
+                    <p class="card-text">{screen.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <script>
+    const initRobotScreenTabs = () => {
+      const root = document.querySelector<HTMLElement>('[data-robot-screens-root]');
+      if (!root || root.dataset.bound === 'true') return;
+      root.dataset.bound = 'true';
+
+      const tabs = root.querySelectorAll<HTMLButtonElement>('[data-robot-tab]');
+      const panels = root.querySelectorAll<HTMLElement>('[data-robot-panel]');
+      if (tabs.length < 2) return;
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.robotTab;
+          tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+          panels.forEach((panel) => {
+            panel.hidden = panel.dataset.robotPanel !== target;
+          });
+        });
+      });
+    };
+
+    initRobotScreenTabs();
+    document.addEventListener('astro:after-swap', initRobotScreenTabs);
+  </script>
+</AirLayout>
+
+<style>
+  .app-hero {
+    padding-block: clamp(2.75rem, 6.5vh, 4.5rem) clamp(2.5rem, 5vh, 3.75rem);
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 0%, var(--accent-soft), transparent 70%),
+      var(--bg);
+    border-block-end: 1px solid var(--border);
+  }
+
+  .app-hero-inner {
+    max-inline-size: 52rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .app-hero-title {
+    font-size: clamp(2.25rem, 5.5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    margin-block: 0.5rem 1rem;
+  }
+
+  .app-hero-subtitle {
+    font-size: clamp(1.0625rem, 2vw, 1.25rem);
+    color: var(--muted);
+    max-inline-size: 46ch;
+    margin-inline: auto;
+    margin-block-end: 2.25rem;
+    text-wrap: balance;
+  }
+
+  .download-grid {
+    display: grid;
+    gap: 1rem;
+    max-inline-size: 40rem;
+    margin-inline: auto;
+
+    @media (min-width: 38rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .download-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.125rem 1.25rem;
+    border-radius: 1rem;
+    border: 1px solid var(--border);
+    background-color: var(--card);
+    color: var(--fg);
+    text-align: left;
+    text-decoration: none;
+    box-shadow: 0 10px 28px rgb(5 10 20 / 0.05);
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgb(5 10 20 / 0.1);
+    }
+  }
+
+  .download-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 3rem;
+    block-size: 3rem;
+    border-radius: 0.75rem;
+    background: var(--accent-soft);
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .download-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-inline-size: 0;
+  }
+
+  .download-kicker {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  .download-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--fg);
+  }
+
+  .download-meta {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-block-start: 0.125rem;
+  }
+
+  .download-arrow {
+    margin-inline-start: auto;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .download-note {
+    margin-block-start: 1.25rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+
+    & a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  .robot-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-block-end: 2rem;
+  }
+
+  .robot-tab-btn {
+    padding: 0.5rem 1.125rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-family: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      border-color: var(--accent);
+      color: var(--fg);
+    }
+
+    &[aria-selected='true'] {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+    }
+  }
+
+  .robot-panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-block-end: 1.25rem;
+    padding-block-end: 0.875rem;
+    border-block-end: 1px solid var(--border);
+  }
+
+  .robot-panel-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.375rem 0.875rem;
+  }
+
+  .robot-panel-title {
+    font-size: 1.375rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--fg);
+  }
+
+  .robot-panel-tagline {
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+
+  .robot-panel-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .robot-panel-link {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  .screens-grid {
+    display: grid;
+    gap: 1.5rem;
+
+    @media (min-width: 40rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (min-width: 68rem) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .screen-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+
+  .screen-frame {
+    border-radius: 1rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .screen-img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .screen-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .screen-badge {
+    align-self: flex-start;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+</style>
