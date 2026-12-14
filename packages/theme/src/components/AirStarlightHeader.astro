@@ -315,8 +315,12 @@ const isCurrent = (href: string): boolean => {
       menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
 
       if (open) {
-        const docsMenu = document.querySelector<HTMLElement>('starlight-menu-button[aria-expanded="true"]');
-        docsMenu?.querySelector<HTMLButtonElement>('button')?.click();
+        const sidebar = document.getElementById('starlight__sidebar') as
+          | (HTMLElement & { hidePopover?: () => void })
+          | null;
+        if (sidebar?.matches(':popover-open')) {
+          sidebar.hidePopover?.();
+        }
       }
     };
 
