@@ -1,13 +1,12 @@
 ---
 ---
 
-<starlight-menu-button class="air-mobile-menu-bar md:sl-hidden print:hidden">
+<div class="air-mobile-menu-bar md:sl-hidden print:hidden">
   <button
     type="button"
-    aria-expanded="false"
-    aria-label={Astro.locals.t('menuButton.accessibleLabel')}
-    aria-controls="starlight__sidebar"
+    popovertarget="starlight__sidebar"
     class="air-mobile-menu-btn"
+    aria-label="Docs menu"
   >
     <svg
       class="open-menu"
@@ -40,30 +39,18 @@
       <path d="M18 6 6 18"></path>
       <path d="m6 6 12 12"></path>
     </svg>
-    <span>Menu</span>
+    <span>Docs menu</span>
   </button>
-</starlight-menu-button>
+</div>
 
 <script>
-  class StarlightMenuButton extends HTMLElement {
-    btn = this.querySelector<HTMLButtonElement>('button')!;
+  const bindDocsMenuSync = () => {
+    const sidebar = document.getElementById('starlight__sidebar');
+    if (!sidebar || sidebar.dataset.airSyncBound === 'true') return;
+    sidebar.dataset.airSyncBound = 'true';
 
-    constructor() {
-      super();
-      this.btn.addEventListener('click', () => this.toggleExpanded());
-
-      const parentNav = this.closest('nav');
-      if (parentNav) {
-        parentNav.addEventListener('keyup', (e) => this.closeOnEscape(e));
-      }
-    }
-
-    setExpanded(expanded: boolean) {
-      this.setAttribute('aria-expanded', String(expanded));
-      this.btn.setAttribute('aria-expanded', String(expanded));
-      document.body.toggleAttribute('data-mobile-menu-expanded', expanded);
-
-      if (expanded) {
+    sidebar.addEventListener('toggle', () => {
+      if (sidebar.matches(':popover-open')) {
         const mainNav = document.getElementById('air-sl-mobile-nav');
         const mainBtn = document.getElementById('air-sl-mobile-menu-toggle');
         if (mainNav && !mainNav.hidden) {
@@ -72,23 +59,11 @@
           mainBtn?.setAttribute('aria-label', 'Open menu');
         }
       }
-    }
+    });
+  };
 
-    toggleExpanded() {
-      this.setExpanded(this.getAttribute('aria-expanded') !== 'true');
-    }
-
-    closeOnEscape(e: KeyboardEvent) {
-      if (e.code === 'Escape') {
-        this.setExpanded(false);
-        this.btn.focus();
-      }
-    }
-  }
-
-  if (!customElements.get('starlight-menu-button')) {
-    customElements.define('starlight-menu-button', StarlightMenuButton);
-  }
+  bindDocsMenuSync();
+  document.addEventListener('astro:after-swap', bindDocsMenuSync);
 </script>
 
 <style>
@@ -132,17 +107,17 @@
       color: var(--accent);
     }
 
-    [aria-expanded='true'] .air-mobile-menu-btn {
+    .air-mobile-menu-bar:has(~ :popover-open) .air-mobile-menu-btn {
       border-color: var(--accent);
       background-color: var(--accent-soft);
       color: var(--accent);
     }
 
-    [aria-expanded='true'] .open-menu {
+    .air-mobile-menu-bar:has(~ :popover-open) .open-menu {
       display: none;
     }
 
-    :not([aria-expanded='true']) .close-menu {
+    .air-mobile-menu-bar:not(:has(~ :popover-open)) .close-menu {
       display: none;
     }
 
@@ -156,12 +131,12 @@
 
 <style is:global>
   @layer starlight.core {
-    [data-mobile-menu-expanded] {
+    body:has(#starlight__sidebar:popover-open) {
       overflow: hidden;
     }
 
     @media (min-width: 50rem) {
-      [data-mobile-menu-expanded] {
+      body:has(#starlight__sidebar:popover-open) {
         overflow: auto;
       }
     }
