@@ -129,22 +129,93 @@ const isCurrent = (href: string): boolean => {
       </span>
     </button>
 
-    <a
-      href={AIR_BRAND.githubOrgUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="air-sl-icon-btn air-sl-github"
-      aria-label="Air Robotics on GitHub"
-    >
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path
-          d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
-        ></path>
-      </svg>
-    </a>
-  </div>
+      <a
+        href={AIR_BRAND.githubOrgUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="air-sl-icon-btn air-sl-github"
+        aria-label="Air Robotics on GitHub"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+          ></path>
+        </svg>
+      </a>
+
+      <button
+        type="button"
+        id="air-sl-mobile-menu-toggle"
+        class="air-sl-icon-btn air-sl-mobile-menu-btn"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="air-sl-mobile-nav"
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <line x1="4" x2="20" y1="6" y2="6"></line>
+          <line x1="4" x2="20" y1="12" y2="12"></line>
+          <line x1="4" x2="20" y1="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
   </div>
 </div>
+
+<nav id="air-sl-mobile-nav" class="air-sl-mobile-nav" aria-label="Main site navigation" hidden>
+  <ul class="air-sl-mobile-nav-list">
+    {
+      AIR_NAV_ITEMS.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class="air-sl-mobile-nav-link"
+            aria-current={isCurrent(item.href) ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        </li>
+      ))
+    }
+    <li>
+      <a
+        href={AIR_BRAND.githubOrgUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="air-sl-mobile-nav-link"
+      >
+        GitHub ↗
+      </a>
+    </li>
+    <li>
+      <button
+        type="button"
+        class="air-sl-mobile-nav-link air-sl-mobile-nav-action"
+        data-sl-mobile-open-app
+      >
+        Get the {AIR_BRAND.name} App
+      </button>
+    </li>
+    <li>
+      <button
+        type="button"
+        class="air-sl-mobile-nav-link air-sl-mobile-nav-action"
+        data-sl-mobile-toggle-theme
+      >
+        Switch Theme
+      </button>
+    </li>
+  </ul>
+</nav>
 
 <script>
   const toggleBtn = document.getElementById('air-sl-theme-toggle');
@@ -232,8 +303,56 @@ const isCurrent = (href: string): boolean => {
     });
   };
 
+  const initMobileSiteMenu = () => {
+    const menuBtn = document.getElementById('air-sl-mobile-menu-toggle');
+    const mobileNav = document.getElementById('air-sl-mobile-nav');
+    if (!menuBtn || !mobileNav || menuBtn.dataset.bound === 'true') return;
+    menuBtn.dataset.bound = 'true';
+
+    const setOpen = (open: boolean) => {
+      mobileNav.hidden = !open;
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+
+      if (open) {
+        const docsMenu = document.querySelector<HTMLElement>('starlight-menu-button[aria-expanded="true"]');
+        docsMenu?.querySelector<HTMLButtonElement>('button')?.click();
+      }
+    };
+
+    menuBtn.addEventListener('click', () => {
+      setOpen(mobileNav.hidden);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !mobileNav.hidden) {
+        setOpen(false);
+        menuBtn.focus();
+      }
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-sl-mobile-open-app]').forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        setOpen(false);
+        const dialog = document.querySelector<HTMLDialogElement>('air-app-download dialog');
+        if (dialog && !dialog.open) dialog.showModal();
+      });
+    });
+
+    document.querySelectorAll<HTMLButtonElement>('[data-sl-mobile-toggle-theme]').forEach((btn) => {
+      if (btn.dataset.bound === 'true') return;
+      btn.dataset.bound = 'true';
+      btn.addEventListener('click', () => {
+        document.getElementById('air-sl-theme-toggle')?.click();
+      });
+    });
+  };
+
   const initStarlightEnhancements = () => {
     initSidebarToggle();
+    initMobileSiteMenu();
     enforceExternalLinksNewTab();
     initTableCards();
   };
@@ -395,6 +514,62 @@ const isCurrent = (href: string): boolean => {
     .air-sl-actions :global(air-app-download) {
       display: inline-flex;
     }
+
+    .air-sl-mobile-menu-btn,
+    .air-sl-mobile-nav {
+      display: none !important;
+    }
+  }
+
+  .air-sl-mobile-nav {
+    position: fixed;
+    z-index: calc(var(--sl-z-index-navbar) + 1);
+    top: var(--sl-nav-height);
+    inset-inline: 0;
+    border-block-start: 1px solid var(--border);
+    border-block-end: 1px solid var(--border);
+    background: var(--bg);
+    padding: 0.75rem var(--sl-nav-pad-x, 1rem) 1.25rem;
+    box-shadow: 0 12px 32px rgb(5 10 20 / 0.18);
+  }
+
+  .air-sl-mobile-nav[hidden] {
+    display: none;
+  }
+
+  .air-sl-mobile-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .air-sl-mobile-nav-link {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-block-size: 2.75rem;
+    padding-inline: 0.875rem;
+    border-radius: 0.75rem;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--fg);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .air-sl-mobile-nav-link:hover,
+  .air-sl-mobile-nav-link[aria-current='page'] {
+    background-color: var(--accent-soft);
+    color: var(--accent);
   }
 
   .air-sl-theme-toggle .air-sl-icon-sun {

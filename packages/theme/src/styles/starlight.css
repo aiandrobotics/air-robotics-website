@@ -497,6 +497,30 @@ header.header {
   }
 }
 
+/* Mobile: move docs Menu button into a sub-header bar on the left,
+   leaving the top-right header free for the main site menu icon. */
+@media (max-width: 49.999rem) {
+  [data-has-sidebar] {
+    --air-mobile-bar-height: 3rem;
+  }
+
+  [data-has-sidebar] .header {
+    padding-inline-end: var(--sl-nav-pad-x) !important;
+  }
+
+  [data-has-sidebar] .main-frame {
+    padding-top: calc(var(--sl-nav-height) + var(--air-mobile-bar-height)) !important;
+  }
+
+  [data-has-sidebar] .sidebar-pane {
+    inset-block: calc(var(--sl-nav-height) + var(--air-mobile-bar-height)) 0 !important;
+  }
+
+  html[data-has-sidebar] {
+    scroll-padding-top: calc(1.5rem + var(--sl-nav-height) + var(--air-mobile-bar-height));
+  }
+}
+
 /* Prominent, high-contrast Starlight Tabs */
 starlight-tabs .tablist-wrapper {
   overflow: visible;
