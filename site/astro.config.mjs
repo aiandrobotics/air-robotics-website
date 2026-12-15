@@ -14,13 +14,7 @@ const robotSidebar = fs.existsSync(robotSidebarPath)
 const starlightConfig = createAirStarlightConfig({
   title: 'AIR Robotics',
   description: 'Unified documentation hub for AIR Robotics open-source robots.',
-  sidebar: [
-    {
-      label: 'Documentation',
-      items: [{ label: 'Overview', slug: 'docs' }],
-    },
-    ...robotSidebar,
-  ],
+  sidebar: [...robotSidebar],
 });
 
 export default defineConfig({

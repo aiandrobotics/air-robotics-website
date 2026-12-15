@@ -1,94 +1,143 @@
 ---
+import { getImage } from 'astro:assets';
 import { AIR_BRAND } from '@air-robotics/docs-theme';
 import AirLayout from '@air-robotics/docs-theme/AirLayout.astro';
-import { ROBOTS } from '../data/robots';
+import type { ImageMetadata } from 'astro';
+import { ROBOTS, type RobotCatalogEntry } from '../data/robots';
 
-const hasMultipleRobots = ROBOTS.length > 1;
+const posterMap = import.meta.glob<ImageMetadata>('/src/assets/cad/fabrica-overview.png', {
+  eager: true,
+  import: 'default',
+});
+const videoMap = import.meta.glob<string>('/src/assets/videos/fabrica-dress-3x4.mp4', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
 
-const getRobotSubtitle = (slug: string, fallback: string): string =>
-  slug === 'fabrica'
-    ? 'Never fold laundry again. An open source clothes folding robot you can build yourself — configure your own modular panel grid, program each of the 4 physical buttons with custom folding routines, and control it from the phone app.'
-    : fallback;
+const fabricaPosterRaw = posterMap['/src/assets/cad/fabrica-overview.png'];
+const fabricaPoster = fabricaPosterRaw
+  ? await getImage({ src: fabricaPosterRaw, format: 'webp', width: 1280 })
+  : undefined;
+const fabricaVideoUrl = videoMap['/src/assets/videos/fabrica-dress-3x4.mp4'];
+const primaryRobot = ROBOTS[0];
+const isSingleRobot = ROBOTS.length === 1;
+const getRobotPageHref = (robot: RobotCatalogEntry): string =>
+  robot.slug === 'fabrica' ? '/fabrica/' : robot.docsHref;
 
-const steps = [
-  {
-    number: '1',
-    title: 'Get the parts',
-    description: 'Make and source everything yourself, or order parts and kits from the store.',
-  },
-  {
-    number: '2',
-    title: 'Assemble and load',
-    description: 'Wire the electronics, install the software, and load the AI models.',
-  },
-  {
-    number: '3',
-    title: 'Put it to work',
-    description: 'Run a real robot built by your own hands.',
-  },
-] as const;
+interface RobotPresentation {
+  eyebrow: string;
+  badge: string;
+  description: string;
+  specs: readonly string[];
+  videoUrl?: string;
+  posterSrc?: string;
+}
+
+const getRobotPresentation = (robot: RobotCatalogEntry): RobotPresentation => {
+  if (robot.slug === 'fabrica') {
+    return {
+      eyebrow: 'Modular Garment Folding Robot',
+      badge: 'Open Source · $80–$150 BOM',
+      description:
+        'Never fold laundry again. Snap together your own grid of 3D-printed hinged panels, wire MG996R servos and an ESP32-S3, program 4 physical buttons with custom routines, and control it over BLE from the phone app.',
+      specs: ['Up to 16 Servos', '8–12s Fold Cycle', 'FreeCAD + STL', 'ESP-IDF + BLE App'],
+      videoUrl: fabricaVideoUrl,
+      posterSrc: fabricaPoster?.src,
+    };
+  }
+
+  return {
+    eyebrow: 'Open Source Robot',
+    badge: robot.status,
+    description: robot.summary,
+    specs: robot.highlights.slice(0, 4),
+  };
+};
 ---
 
 <AirLayout
   title={`${AIR_BRAND.fullName} | Open Source Robots`}
-  description="Build your own robot. Complete CAD designs, electronics, software, AI models, and step by step guides to build a real robot."
+  description="Build your own robot. Complete CAD designs, electronics, firmware, AI models, and step-by-step guides to build practical open-source robots."
   currentPath="/"
 >
-  <section class="hero">
-    <div class="container hero-inner">
-      <h1 class="hero-title">
-        Open Source Robots.
-        <span class="hero-gradient">Built to Do Real Work.</span>
+  <section class="home-hero">
+    <div class="container home-hero-inner">
+      <h1 class="home-hero-title">
+        AI &amp; Robots.
+        <span class="hero-gradient">Made by You.</span>
       </h1>
-      <p class="hero-subtitle">
-        Build your own robot. Complete CAD designs, electronics, software, AI models, and step by
-        step guides to build a real robot.
+      <p class="home-hero-subtitle">
+        Open CAD, electronics, firmware, AI models, and build guides to make real robots yourself.
       </p>
       <div class="hero-actions">
-        <a href="/robots/" class="btn btn-primary">Explore Robots</a>
-        <a href="/docs/" class="btn btn-outline">Documentation</a>
+        <a href={primaryRobot ? getRobotPageHref(primaryRobot) : '/fabrica/'} class="btn btn-primary">
+          {primaryRobot ? `Discover ${primaryRobot.name}` : 'Discover Fabrica'}
+        </a>
       </div>
     </div>
   </section>
 
   {
     ROBOTS.length > 0 && (
-      <section class="section section-surface section-compact" aria-label="Featured Robot">
+      <section class="showcase-section" aria-label="Featured Robots">
         <div class="container">
-          <div class="section-header section-header-compact">
-            <p class="section-kicker">Featured Robot</p>
-            <h2 class="section-title" data-slideshow-title>
-              Meet {ROBOTS[0].name}
-            </h2>
-            <p class="section-description" data-slideshow-subtitle>
-              {getRobotSubtitle(ROBOTS[0].slug, ROBOTS[0].summary)}
-            </p>
-          </div>
-
-          <div
-            class="robot-slideshow"
-            id="robot-slideshow"
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Featured robots"
-          >
-            <div class="robot-slideshow-viewport">
-              <div class="robot-slideshow-track" data-slideshow-track>
-                {ROBOTS.map((robot, index) => (
-                  <article
-                    class="robot-showcase-slide robot-slide"
-                    role="group"
-                    aria-roledescription="slide"
-                    aria-label={`${index + 1} of ${ROBOTS.length}: ${robot.name}`}
-                    data-slide-index={index}
-                    data-robot-name={robot.name}
-                    data-robot-subtitle={getRobotSubtitle(robot.slug, robot.summary)}
-                  >
-                    <div class="robot-media-stage" aria-hidden="true">
-                      <div>
+          <div class:list={['showcase-grid', isSingleRobot ? 'showcase-single' : 'showcase-multi']}>
+            {ROBOTS.map((robot) => {
+              const info = getRobotPresentation(robot);
+              return (
+                <article class:list={['showcase-card', isSingleRobot && 'showcase-card-flagship']}>
+                  <div class="showcase-media">
+                    {info.videoUrl ? (
+                      <>
+                        <video
+                          class="showcase-video"
+                          src={info.videoUrl}
+                          poster={info.posterSrc}
+                          width="1280"
+                          height="720"
+                          autoplay
+                          loop
+                          muted
+                          playsinline
+                          preload="metadata"
+                          data-showcase-video
+                        />
+                        <button
+                          type="button"
+                          class="video-toggle-btn"
+                          data-video-toggle
+                          aria-label={`Pause ${robot.name} demo video`}
+                          aria-pressed="false"
+                        >
+                          <svg
+                            class="icon-pause"
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            aria-hidden="true"
+                          >
+                            <rect x="6" y="4" width="4" height="16" rx="1" />
+                            <rect x="14" y="4" width="4" height="16" rx="1" />
+                          </svg>
+                          <svg
+                            class="icon-play"
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            aria-hidden="true"
+                          >
+                            <path d="M8 5.14v14l11-7-11-7Z" />
+                          </svg>
+                        </button>
+                      </>
+                    ) : (
+                      <div class="showcase-media-fallback" aria-hidden="true">
                         <svg
-                          width="64"
-                          height="64"
+                          width="56"
+                          height="56"
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="currentColor"
@@ -103,184 +152,337 @@ const steps = [
                           <path d="M15 13v2" />
                           <path d="M9 13v2" />
                         </svg>
-                        <p class="robot-visual-label">{robot.name}</p>
                       </div>
-                    </div>
+                    )}
+                  </div>
 
-                    <div class="robot-showcase-cta">
-                      <a href={robot.docsHref} class="btn btn-primary">
-                        Build {robot.name}
+                  <div class="showcase-body">
+                    <div class="showcase-meta">
+                      <p class="showcase-kicker">{info.eyebrow}</p>
+                      <span class="showcase-badge">{info.badge}</span>
+                    </div>
+                    <h2 class="showcase-title">{robot.name}</h2>
+                    <p class="showcase-description">{info.description}</p>
+
+                    {info.specs.length > 0 && (
+                      <ul class="showcase-specs" aria-label={`${robot.name} highlights`}>
+                        {info.specs.map((spec) => (
+                          <li class="showcase-spec">{spec}</li>
+                        ))}
+                      </ul>
+                    )}
+
+                    <div class="showcase-actions">
+                      <a href={getRobotPageHref(robot)} class="btn btn-primary">
+                        Discover {robot.name}
+                        <span aria-hidden="true">›</span>
+                      </a>
+                      <a href={robot.docsHref} class="showcase-link">
+                        Docs <span aria-hidden="true">›</span>
+                      </a>
+                      <a
+                        href={robot.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="showcase-link"
+                      >
+                        GitHub <span aria-hidden="true">↗</span>
                       </a>
                     </div>
-                  </article>
-                ))}
-              </div>
-            </div>
-
-            {hasMultipleRobots && (
-              <div class="slideshow-controls">
-                <button
-                  type="button"
-                  class="icon-btn carousel-btn"
-                  data-slideshow-prev
-                  aria-label="Previous robot"
-                >
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="m15 18-6-6 6-6" />
-                  </svg>
-                </button>
-
-                <div class="slideshow-dots" role="tablist" aria-label="Choose a robot slide">
-                  {ROBOTS.map((robot, index) => (
-                    <button
-                      type="button"
-                      class="slideshow-dot"
-                      role="tab"
-                      aria-label={`Show ${robot.name}`}
-                      aria-selected={index === 0 ? 'true' : 'false'}
-                      data-slideshow-dot={index}
-                    />
-                  ))}
-                </div>
-
-                <button
-                  type="button"
-                  class="icon-btn carousel-btn"
-                  data-slideshow-next
-                  aria-label="Next robot"
-                >
-                  <svg
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="m9 18 6-6-6-6" />
-                  </svg>
-                </button>
-              </div>
-            )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
     )
   }
 
-  <section class="section">
-    <div class="container">
-      <div class="section-header section-header-compact">
-        <h2 class="section-title">How It Works</h2>
-      </div>
-
-      <ol class="grid-3">
-        {
-          steps.map((step) => (
-            <li class="card">
-              <h3 class="card-title step-heading">
-                <span class="step-index">{step.number}.</span> {step.title}
-              </h3>
-              <p class="card-text">{step.description}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
-  <section class="section section-surface">
-    <div class="container">
-      <div class="promise-strip">
-        <h2 class="promise-title">Free forever.</h2>
-        <p class="promise-text">
-          Every design, model, line of code, and guide is open source. You only pay for parts,
-          kits, and help when you want it.
-        </p>
-      </div>
-    </div>
-  </section>
-
   <script>
-    const slideshow = document.getElementById('robot-slideshow');
-    const titleEl = document.querySelector<HTMLElement>('[data-slideshow-title]');
-    const subtitleEl = document.querySelector<HTMLElement>('[data-slideshow-subtitle]');
-    const track = slideshow?.querySelector<HTMLElement>('[data-slideshow-track]');
-    const slides = slideshow ? Array.from(slideshow.querySelectorAll<HTMLElement>('.robot-slide')) : [];
-    const prevBtn = slideshow?.querySelector<HTMLButtonElement>('[data-slideshow-prev]');
-    const nextBtn = slideshow?.querySelector<HTMLButtonElement>('[data-slideshow-next]');
-    const dots = slideshow
-      ? Array.from(slideshow.querySelectorAll<HTMLButtonElement>('[data-slideshow-dot]'))
-      : [];
+    const initShowcaseVideos = () => {
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const cards = document.querySelectorAll<HTMLElement>('.showcase-media');
 
-    if (slideshow && track && slides.length > 1) {
-      let current = 0;
-      let timer: number | undefined;
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      cards.forEach((media) => {
+        const video = media.querySelector<HTMLVideoElement>('[data-showcase-video]');
+        const toggle = media.querySelector<HTMLButtonElement>('[data-video-toggle]');
+        if (!video || !toggle || toggle.dataset.bound === 'true') return;
+        toggle.dataset.bound = 'true';
 
-      const goTo = (index: number) => {
-        current = (index + slides.length) % slides.length;
-        track.style.transform = `translateX(-${current * 100}%)`;
-        const activeName = slides[current]?.dataset.robotName?.trim();
-        const activeSubtitle = slides[current]?.dataset.robotSubtitle?.trim();
-        if (titleEl && activeName) {
-          titleEl.textContent = `Meet ${activeName}`;
+        const syncButton = () => {
+          const paused = video.paused;
+          toggle.setAttribute('aria-pressed', String(paused));
+          toggle.setAttribute(
+            'aria-label',
+            paused ? 'Play demo video' : 'Pause demo video',
+          );
+          toggle.dataset.paused = String(paused);
+        };
+
+        if (reducedMotionQuery.matches) {
+          video.removeAttribute('autoplay');
+          video.pause();
         }
-        if (subtitleEl && activeSubtitle) {
-          subtitleEl.textContent = activeSubtitle;
-        }
-        for (let i = 0; i < dots.length; i++) {
-          dots[i]?.setAttribute('aria-selected', String(i === current));
-        }
-      };
 
-      const startAutoplay = () => {
-        if (prefersReducedMotion) return;
-        window.clearInterval(timer);
-        timer = window.setInterval(() => goTo(current + 1), 6500);
-      };
-
-      const stopAutoplay = () => {
-        window.clearInterval(timer);
-      };
-
-      prevBtn?.addEventListener('click', () => {
-        goTo(current - 1);
-        startAutoplay();
-      });
-
-      nextBtn?.addEventListener('click', () => {
-        goTo(current + 1);
-        startAutoplay();
-      });
-
-      for (const dot of dots) {
-        dot.addEventListener('click', () => {
-          const idx = Number(dot.dataset.slideshowDot ?? 0);
-          goTo(idx);
-          startAutoplay();
+        toggle.addEventListener('click', () => {
+          if (video.paused) {
+            void video.play();
+          } else {
+            video.pause();
+          }
+          syncButton();
         });
-      }
 
-      slideshow.addEventListener('mouseenter', stopAutoplay);
-      slideshow.addEventListener('mouseleave', startAutoplay);
-      slideshow.addEventListener('focusin', stopAutoplay);
-      slideshow.addEventListener('focusout', startAutoplay);
+        video.addEventListener('play', syncButton);
+        video.addEventListener('pause', syncButton);
+        syncButton();
+      });
 
-      startAutoplay();
-    }
+      reducedMotionQuery.addEventListener('change', (event) => {
+        if (!event.matches) return;
+        document.querySelectorAll<HTMLVideoElement>('[data-showcase-video]').forEach((video) => {
+          video.removeAttribute('autoplay');
+          video.pause();
+        });
+      });
+    };
+
+    initShowcaseVideos();
+    document.addEventListener('astro:after-swap', initShowcaseVideos);
   </script>
 </AirLayout>
+
+<style>
+  .home-hero {
+    padding-block: clamp(2.5rem, 6vh, 4rem) clamp(1.75rem, 4vh, 2.5rem);
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 0%, var(--accent-soft), transparent 70%),
+      var(--bg);
+  }
+
+  .home-hero-inner {
+    max-inline-size: 56rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .home-hero-title {
+    font-size: clamp(2.25rem, 5.5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    margin-block-end: 1.25rem;
+  }
+
+  .home-hero-subtitle {
+    font-size: clamp(1.0625rem, 2vw, 1.3125rem);
+    color: var(--muted);
+    max-inline-size: 46ch;
+    margin-inline: auto;
+    margin-block-end: 2rem;
+    text-wrap: balance;
+  }
+
+  .showcase-section {
+    padding-block: 0 clamp(3.25rem, 7vh, 5rem);
+    background: linear-gradient(to bottom, var(--bg) 0%, var(--surface) 38%, var(--surface) 100%);
+    border-block-end: 1px solid var(--border);
+  }
+
+  .showcase-grid {
+    display: grid;
+    gap: 1.75rem;
+  }
+
+  .showcase-single {
+    max-inline-size: 68rem;
+    margin-inline: auto;
+  }
+
+  .showcase-multi {
+    @media (min-width: 48rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .showcase-card {
+    display: grid;
+    overflow: hidden;
+    border-radius: 1.5rem;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: 0 18px 48px rgb(5 10 20 / 0.06);
+    transition: border-color 0.2s ease, transform 0.25s ease, box-shadow 0.25s ease;
+
+    &:hover {
+      border-color: var(--accent);
+      box-shadow: 0 24px 60px rgb(5 10 20 / 0.1);
+    }
+  }
+
+  .showcase-card-flagship {
+    @media (min-width: 56rem) {
+      grid-template-columns: 1.15fr 1fr;
+      align-items: stretch;
+    }
+  }
+
+  .showcase-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .showcase-card-flagship .showcase-media {
+    @media (min-width: 56rem) {
+      aspect-ratio: auto;
+      min-block-size: 24rem;
+    }
+  }
+
+  .showcase-video {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  .showcase-media-fallback {
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 15rem;
+    background: linear-gradient(135deg, var(--accent-soft), transparent 70%), var(--surface);
+    color: var(--accent);
+  }
+
+  .showcase-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.625rem 0.875rem;
+  }
+
+  .showcase-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .video-toggle-btn {
+    position: absolute;
+    inset-block-end: 1rem;
+    inset-inline-end: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    background: rgb(5 10 20 / 0.68);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      background: rgb(5 10 20 / 0.88);
+      transform: scale(1.05);
+    }
+
+    & .icon-play {
+      display: none;
+    }
+
+    &[data-paused='true'] .icon-pause {
+      display: none;
+    }
+
+    &[data-paused='true'] .icon-play {
+      display: block;
+    }
+  }
+
+  .showcase-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+    padding: clamp(1.75rem, 3.5vw, 2.75rem);
+  }
+
+  .showcase-kicker {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .showcase-title {
+    font-size: clamp(1.875rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+  }
+
+  .showcase-description {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .showcase-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block-start: 0.25rem;
+  }
+
+  .showcase-spec {
+    padding: 0.3125rem 0.75rem;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--fg);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .showcase-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+    margin-block-start: 0.5rem;
+  }
+
+  .showcase-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--accent);
+    transition: opacity 0.2s ease;
+
+    &:hover {
+      opacity: 0.8;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+</style>

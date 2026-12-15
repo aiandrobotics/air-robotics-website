@@ -25,10 +25,10 @@ Run from the repository root:
 pnpm install
 
 # Sync robot docs from Git repositories (robots.yaml) and start the local dev server
-pnpm sync:docs && pnpm dev
+pnpm install && pnpm sync:docs && pnpm dev
 
 # Or sync from local repository paths (localPath in robots.yaml) and start dev
-pnpm sync:docs:local && pnpm dev
+pnpm install && pnpm sync:docs:local && pnpm dev
 
 # Run Biome lint & format check
 pnpm lint

@@ -7,10 +7,18 @@ import AirSearch from './AirSearch.astro';
 
 const currentPath = Astro.url.pathname;
 
-const isCurrent = (href: string): boolean => {
+const matchesNav = (href: string): boolean => {
   if (href === '/') return currentPath === '/';
-  return currentPath === href || currentPath.startsWith(href);
+  if (currentPath === href || currentPath.startsWith(href)) return true;
+  if (href === '/fabrica/' && currentPath.startsWith('/docs/fabrica/')) return true;
+  return false;
 };
+
+const activeHref = AIR_NAV_ITEMS.filter((item) => matchesNav(item.href)).sort(
+  (a, b) => b.href.length - a.href.length,
+)[0]?.href;
+
+const isCurrent = (href: string): boolean => href === activeHref;
 ---
 
 <script is:inline>
@@ -83,7 +91,7 @@ const isCurrent = (href: string): boolean => {
 
   <div class="air-sl-actions">
     <AirSearch />
-    <AirAppDownload />
+    <AirAppDownload currentPath={currentPath} />
 
     <button
       type="button"
@@ -197,13 +205,9 @@ const isCurrent = (href: string): boolean => {
       </a>
     </li>
     <li>
-      <button
-        type="button"
-        class="air-sl-mobile-nav-link air-sl-mobile-nav-action"
-        data-sl-mobile-open-app
-      >
+      <a href={AIR_BRAND.mobileApp.pageHref} class="air-sl-mobile-nav-link">
         Get the {AIR_BRAND.name} App
-      </button>
+      </a>
     </li>
     <li>
       <button
@@ -333,16 +337,6 @@ const isCurrent = (href: string): boolean => {
         setOpen(false);
         menuBtn.focus();
       }
-    });
-
-    document.querySelectorAll<HTMLButtonElement>('[data-sl-mobile-open-app]').forEach((btn) => {
-      if (btn.dataset.bound === 'true') return;
-      btn.dataset.bound = 'true';
-      btn.addEventListener('click', () => {
-        setOpen(false);
-        const dialog = document.querySelector<HTMLDialogElement>('air-app-download dialog');
-        if (dialog && !dialog.open) dialog.showModal();
-      });
     });
 
     document.querySelectorAll<HTMLButtonElement>('[data-sl-mobile-toggle-theme]').forEach((btn) => {
@@ -508,14 +502,14 @@ const isCurrent = (href: string): boolean => {
 
   .air-sl-github,
   .air-sl-theme-toggle,
-  .air-sl-actions :global(air-app-download) {
+  .air-sl-actions :global(.air-app-trigger) {
     display: none;
   }
 
   @media (min-width: 50rem) {
     .air-sl-github,
     .air-sl-theme-toggle,
-    .air-sl-actions :global(air-app-download) {
+    .air-sl-actions :global(.air-app-trigger) {
       display: inline-flex;
     }
 

@@ -11,6 +11,7 @@ export const AIR_BRAND = {
   contactEmail: 'contact@air-robotics.ai',
   githubOrgUrl: 'https://github.com/aiandrobotics',
   mobileApp: {
+    pageHref: '/app/',
     iosUrl: 'https://apps.apple.com/app/air-robotics',
     androidUrl: 'https://play.google.com/store/apps/details?id=ai.airrobotics.app',
   },
@@ -18,14 +19,13 @@ export const AIR_BRAND = {
 } as const;
 
 export const AIR_NAV_ITEMS: readonly AirNavItem[] = [
-  { label: 'Robots', href: '/robots/' },
-  { label: 'Docs', href: '/docs/' },
+  { label: 'Fabrica', href: '/fabrica/' },
   { label: 'Store', href: '/store/' },
 ] as const;
 
 export const AIR_FOOTER_ITEMS: readonly AirNavItem[] = [
-  { label: 'Robots', href: '/robots/' },
-  { label: 'Docs', href: '/docs/' },
+  { label: 'Fabrica', href: '/fabrica/' },
+  { label: 'App', href: '/app/' },
   { label: 'Store', href: '/store/' },
   { label: 'About', href: '/about/' },
   { label: 'Contact', href: '/contact/' },
