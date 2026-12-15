@@ -2,40 +2,56 @@
 import { Image, getImage } from 'astro:assets';
 import { AIR_BRAND } from '@air-robotics/docs-theme';
 import AirLayout from '@air-robotics/docs-theme/AirLayout.astro';
+import type { ImageMetadata } from 'astro';
 
-import appArrangementImg from '../../assets/app/app-arrangement.png';
-import appCalibratorImg from '../../assets/app/app-calibrator.png';
-import appControlImg from '../../assets/app/app-control.png';
-import appSequencerImg from '../../assets/app/app-sequencer.png';
+const allImages = import.meta.glob<ImageMetadata>('/src/assets/**/*.{png,jpg,jpeg,webp}', {
+  eager: true,
+  import: 'default',
+});
+const allVideos = import.meta.glob<string>('/src/assets/videos/*.mp4', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
 
-import overview3dImg from '../../assets/cad/3d-overview.png';
-import assemblyExplodedImg from '../../assets/cad/assembly-exploded.png';
-import baseCalloutImg from '../../assets/cad/base-module-callout.png';
-import architectureImg from '../../assets/cad/fabrica-architecture.png';
-import fabricaOverviewImg from '../../assets/cad/fabrica-overview.png';
-import followerCalloutImg from '../../assets/cad/follower-module-callout.png';
-import interfaceCalloutImg from '../../assets/cad/interface-module-callout.png';
-import motorizedCalloutImg from '../../assets/cad/motorized-module-callout.png';
+const img = (rel: string): ImageMetadata | undefined => allImages[`/src/assets/${rel}`];
+const vid = (name: string): string => allVideos[`/src/assets/videos/${name}`] ?? '';
 
-import wiringSchematicImg from '../../assets/circuits/complete_wiring_schematic.png';
-import controllerWiringImg from '../../assets/circuits/controller_pca9685_wiring.png';
-import perfboardFrontImg from '../../assets/circuits/perfboard_90x70_front.png';
-import caseBoardsImg from '../../assets/photos/assemble/case-boards-mounted.jpg';
+const appArrangementImg = img('app/app-arrangement.png');
+const appCalibratorImg = img('app/app-calibrator.png');
+const appControlImg = img('app/app-control.png');
+const appSequencerImg = img('app/app-sequencer.png');
 
-import vid3x2Towel from '../../assets/videos/fabrica-3x2-compact-towel.mp4?url';
-import vid3x3Polo from '../../assets/videos/fabrica-3x3-desk-polo.mp4?url';
-import vid4x4Hoodie from '../../assets/videos/fabrica-4x4-large-hoodie.mp4?url';
-import vidCardigan from '../../assets/videos/fabrica-cardigan-3x4.mp4?url';
-import vidDress from '../../assets/videos/fabrica-dress-3x4.mp4?url';
-import vidDressShirt from '../../assets/videos/fabrica-dress-shirt-3x4.mp4?url';
-import vidTshirt from '../../assets/videos/fabrica-folding-demo.mp4?url';
-import vidHandTowel from '../../assets/videos/fabrica-hand-towel-3x4.mp4?url';
-import vidKidsTshirt from '../../assets/videos/fabrica-kids-tshirt-3x4.mp4?url';
-import vidPants from '../../assets/videos/fabrica-pants-3x4.mp4?url';
-import vidSkirt from '../../assets/videos/fabrica-skirt-3x4.mp4?url';
-import vidTowel from '../../assets/videos/fabrica-towel-3x4.mp4?url';
+const overview3dImg = img('cad/3d-overview.png');
+const assemblyExplodedImg = img('cad/assembly-exploded.png');
+const baseCalloutImg = img('cad/base-module-callout.png');
+const architectureImg = img('cad/fabrica-architecture.png');
+const fabricaOverviewImg = img('cad/fabrica-overview.png');
+const followerCalloutImg = img('cad/follower-module-callout.png');
+const interfaceCalloutImg = img('cad/interface-module-callout.png');
+const motorizedCalloutImg = img('cad/motorized-module-callout.png');
 
-const heroPoster = await getImage({ src: fabricaOverviewImg, format: 'webp', width: 1280 });
+const wiringSchematicImg = img('circuits/complete_wiring_schematic.png');
+const controllerWiringImg = img('circuits/controller_pca9685_wiring.png');
+const perfboardFrontImg = img('circuits/perfboard_90x70_front.png');
+const caseBoardsImg = img('photos/assemble/case-boards-mounted.jpg');
+
+const vid3x2Towel = vid('fabrica-3x2-compact-towel.mp4');
+const vid3x3Polo = vid('fabrica-3x3-desk-polo.mp4');
+const vid4x4Hoodie = vid('fabrica-4x4-large-hoodie.mp4');
+const vidCardigan = vid('fabrica-cardigan-3x4.mp4');
+const vidDress = vid('fabrica-dress-3x4.mp4');
+const vidDressShirt = vid('fabrica-dress-shirt-3x4.mp4');
+const vidTshirt = vid('fabrica-folding-demo.mp4');
+const vidHandTowel = vid('fabrica-hand-towel-3x4.mp4');
+const vidKidsTshirt = vid('fabrica-kids-tshirt-3x4.mp4');
+const vidPants = vid('fabrica-pants-3x4.mp4');
+const vidSkirt = vid('fabrica-skirt-3x4.mp4');
+const vidTowel = vid('fabrica-towel-3x4.mp4');
+
+const heroPoster = fabricaOverviewImg
+  ? await getImage({ src: fabricaOverviewImg, format: 'webp', width: 1280 })
+  : undefined;
 
 const metrics = [
   { value: '$65–$160', label: 'DIY Bill of Materials' },
@@ -287,7 +303,7 @@ const specs = [
           <video
             class="fab-hero-video"
             src={vid4x4Hoodie}
-            poster={heroPoster.src}
+            poster={heroPoster?.src}
             width="1280"
             height="720"
             autoplay
@@ -367,7 +383,7 @@ const specs = [
             <video
               class="theater-video"
               src={foldingDemos[0].videoUrl}
-              poster={heroPoster.src}
+              poster={heroPoster?.src}
               width="1280"
               height="720"
               autoplay
@@ -420,14 +436,18 @@ const specs = [
 
       <div class="cad-hero-grid" data-reveal>
         <figure class="cad-feature-card">
-          <Image
-            src={assemblyExplodedImg}
-            alt="Exploded 3D view of the Fabrica modular folding grid"
-            widths={[640, 1200]}
-            sizes="(max-width: 768px) 100vw, 50vw"
-            loading="lazy"
-            class="cad-img"
-          />
+          {
+            assemblyExplodedImg && (
+              <Image
+                src={assemblyExplodedImg}
+                alt="Exploded 3D view of the Fabrica modular folding grid"
+                widths={[640, 1200]}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                loading="lazy"
+                class="cad-img"
+              />
+            )
+          }
           <figcaption class="cad-caption">
             <strong>Sliding dovetail assembly</strong> — snap Motorized, Follower, and Base tiles
             into any <code>rows × columns</code> grid.
@@ -435,14 +455,18 @@ const specs = [
         </figure>
 
         <figure class="cad-feature-card">
-          <Image
-            src={overview3dImg}
-            alt="Top-down CAD overview of a 3 by 4 Fabrica grid with callouts"
-            widths={[640, 1200]}
-            sizes="(max-width: 768px) 100vw, 50vw"
-            loading="lazy"
-            class="cad-img"
-          />
+          {
+            overview3dImg && (
+              <Image
+                src={overview3dImg}
+                alt="Top-down CAD overview of a 3 by 4 Fabrica grid with callouts"
+                widths={[640, 1200]}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                loading="lazy"
+                class="cad-img"
+              />
+            )
+          }
           <figcaption class="cad-caption">
             <strong>Parametric FreeCAD design</strong> — edit panel size, clearances, or hinge
             geometry directly from source.
@@ -455,14 +479,16 @@ const specs = [
           modules.map((mod) => (
             <article class="card module-card">
               <div class="module-img-wrap">
-                <Image
-                  src={mod.image}
-                  alt={mod.alt}
-                  widths={[480, 760]}
-                  sizes="(max-width: 640px) 100vw, 25vw"
-                  loading="lazy"
-                  class="module-img"
-                />
+                {mod.image && (
+                  <Image
+                    src={mod.image}
+                    alt={mod.alt}
+                    widths={[480, 760]}
+                    sizes="(max-width: 640px) 100vw, 25vw"
+                    loading="lazy"
+                    class="module-img"
+                  />
+                )}
               </div>
               <span class="module-tag">{mod.tag}</span>
               <h3 class="card-title">{mod.name}</h3>
@@ -521,17 +547,20 @@ const specs = [
           <div class="phone-bezel">
             <div class="phone-screen">
               {
-                appTabs.map((tab, idx) => (
-                  <Image
-                    src={tab.image}
-                    alt={tab.alt}
-                    widths={[420, 720]}
-                    sizes="320px"
-                    loading="lazy"
-                    class:list={['phone-img', idx === 0 && 'is-active']}
-                    data-app-panel={tab.id}
-                  />
-                ))
+                appTabs.map(
+                  (tab, idx) =>
+                    tab.image && (
+                      <Image
+                        src={tab.image}
+                        alt={tab.alt}
+                        widths={[420, 720]}
+                        sizes="320px"
+                        loading="lazy"
+                        class:list={['phone-img', idx === 0 && 'is-active']}
+                        data-app-panel={tab.id}
+                      />
+                    ),
+                )
               }
             </div>
           </div>
@@ -554,14 +583,18 @@ const specs = [
 
       <div class="hw-bento" data-reveal>
         <figure class="hw-card hw-card-wide">
-          <Image
-            src={architectureImg}
-            alt="Fabrica system architecture diagram showing ESP32-S3, PCA9685, servos, buttons, and BLE app"
-            widths={[640, 1200]}
-            sizes="(max-width: 768px) 100vw, 58vw"
-            loading="lazy"
-            class="hw-img"
-          />
+          {
+            architectureImg && (
+              <Image
+                src={architectureImg}
+                alt="Fabrica system architecture diagram showing ESP32-S3, PCA9685, servos, buttons, and BLE app"
+                widths={[640, 1200]}
+                sizes="(max-width: 768px) 100vw, 58vw"
+                loading="lazy"
+                class="hw-img"
+              />
+            )
+          }
           <figcaption class="cad-caption">
             <strong>System architecture</strong> — dual-core FreeRTOS firmware drives up to 16
             parallel servo channels while serving BLE GATT commands.
@@ -569,14 +602,18 @@ const specs = [
         </figure>
 
         <figure class="hw-card">
-          <Image
-            src={wiringSchematicImg}
-            alt="Complete Fabrica wiring schematic"
-            widths={[640, 1000]}
-            sizes="(max-width: 768px) 100vw, 40vw"
-            loading="lazy"
-            class="hw-img"
-          />
+          {
+            wiringSchematicImg && (
+              <Image
+                src={wiringSchematicImg}
+                alt="Complete Fabrica wiring schematic"
+                widths={[640, 1000]}
+                sizes="(max-width: 768px) 100vw, 40vw"
+                loading="lazy"
+                class="hw-img"
+              />
+            )
+          }
           <figcaption class="cad-caption">
             <strong>Complete wiring schematic</strong> — step-by-step electronics guide with bench
             verification.
@@ -584,38 +621,50 @@ const specs = [
         </figure>
 
         <figure class="hw-card">
-          <Image
-            src={controllerWiringImg}
-            alt="ESP32-S3 to PCA9685 I2C wiring diagram"
-            widths={[480, 800]}
-            sizes="(max-width: 768px) 100vw, 33vw"
-            loading="lazy"
-            class="hw-img"
-          />
+          {
+            controllerWiringImg && (
+              <Image
+                src={controllerWiringImg}
+                alt="ESP32-S3 to PCA9685 I2C wiring diagram"
+                widths={[480, 800]}
+                sizes="(max-width: 768px) 100vw, 33vw"
+                loading="lazy"
+                class="hw-img"
+              />
+            )
+          }
           <figcaption class="cad-caption">ESP32-S3 + PCA9685 I²C controller wiring</figcaption>
         </figure>
 
         <figure class="hw-card">
-          <Image
-            src={perfboardFrontImg}
-            alt="90 by 70 mm unified perfboard front layout diagram"
-            widths={[480, 800]}
-            sizes="(max-width: 768px) 100vw, 33vw"
-            loading="lazy"
-            class="hw-img"
-          />
+          {
+            perfboardFrontImg && (
+              <Image
+                src={perfboardFrontImg}
+                alt="90 by 70 mm unified perfboard front layout diagram"
+                widths={[480, 800]}
+                sizes="(max-width: 768px) 100vw, 33vw"
+                loading="lazy"
+                class="hw-img"
+              />
+            )
+          }
           <figcaption class="cad-caption">90 × 70 mm unified perfboard layout</figcaption>
         </figure>
 
         <figure class="hw-card">
-          <Image
-            src={caseBoardsImg}
-            alt="Interface enclosure render showing 16 rear servo cable slots and unified perfboard"
-            widths={[480, 800]}
-            sizes="(max-width: 768px) 100vw, 33vw"
-            loading="lazy"
-            class="hw-img"
-          />
+          {
+            caseBoardsImg && (
+              <Image
+                src={caseBoardsImg}
+                alt="Interface enclosure render showing 16 rear servo cable slots and unified perfboard"
+                widths={[480, 800]}
+                sizes="(max-width: 768px) 100vw, 33vw"
+                loading="lazy"
+                class="hw-img"
+              />
+            )
+          }
           <figcaption class="cad-caption">3D-printed interface enclosure with 16 cable slots</figcaption>
         </figure>
       </div>

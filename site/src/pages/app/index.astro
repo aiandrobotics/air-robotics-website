@@ -3,16 +3,21 @@ import { Image } from 'astro:assets';
 import { AIR_BRAND } from '@air-robotics/docs-theme';
 import AirLayout from '@air-robotics/docs-theme/AirLayout.astro';
 import type { ImageMetadata } from 'astro';
-import appArrangementImg from '../../assets/app/app-arrangement.png';
-import appCalibratorImg from '../../assets/app/app-calibrator.png';
-import appControlImg from '../../assets/app/app-control.png';
-import appSequencerImg from '../../assets/app/app-sequencer.png';
+
+const appImages = import.meta.glob<ImageMetadata>('/src/assets/app/*.png', {
+  eager: true,
+  import: 'default',
+});
+const appArrangementImg = appImages['/src/assets/app/app-arrangement.png'];
+const appCalibratorImg = appImages['/src/assets/app/app-calibrator.png'];
+const appControlImg = appImages['/src/assets/app/app-control.png'];
+const appSequencerImg = appImages['/src/assets/app/app-sequencer.png'];
 
 interface RobotAppScreen {
   name: string;
   title: string;
   description: string;
-  image: ImageMetadata;
+  image?: ImageMetadata;
   alt: string;
 }
 
@@ -199,14 +204,16 @@ const hasMultipleRobots = robotShowcases.length > 1;
               {robot.screens.map((screen) => (
                 <article class="card screen-card">
                   <div class="screen-frame">
-                    <Image
-                      src={screen.image}
-                      alt={screen.alt}
-                      widths={[360, 640]}
-                      sizes="(min-width: 64rem) 240px, (min-width: 40rem) 42vw, 85vw"
-                      loading="lazy"
-                      class="screen-img"
-                    />
+                    {screen.image && (
+                      <Image
+                        src={screen.image}
+                        alt={screen.alt}
+                        widths={[360, 640]}
+                        sizes="(min-width: 64rem) 240px, (min-width: 40rem) 42vw, 85vw"
+                        loading="lazy"
+                        class="screen-img"
+                      />
+                    )}
                   </div>
                   <div class="screen-body">
                     <span class="screen-badge">{screen.name}</span>
