@@ -67,3 +67,34 @@ resource "aws_route53_zone" "primary" {
   name    = var.domain_name
   comment = "Managed by Terraform for Air Robotics (${var.domain_name})"
 }
+
+# ------------------------------------------------------------------------------
+# Google Workspace Email DNS (MX, SPF, and optional DKIM)
+# ------------------------------------------------------------------------------
+resource "aws_route53_record" "google_workspace_mx" {
+  zone_id = aws_route53_zone.primary.zone_id
+  name    = var.domain_name
+  type    = "MX"
+  ttl     = 300
+  records = ["1 smtp.google.com."]
+}
+
+resource "aws_route53_record" "root_txt" {
+  zone_id = aws_route53_zone.primary.zone_id
+  name    = var.domain_name
+  type    = "TXT"
+  ttl     = 300
+  records = concat(
+    ["v=spf1 include:_spf.google.com ~all"],
+    var.additional_root_txt_records,
+  )
+}
+
+resource "aws_route53_record" "google_workspace_dkim" {
+  count   = var.google_dkim_txt_value != "" ? 1 : 0
+  zone_id = aws_route53_zone.primary.zone_id
+  name    = "${var.google_dkim_selector}._domainkey.${var.domain_name}"
+  type    = "TXT"
+  ttl     = 300
+  records = [join("\"\"", regexall(".{1,255}", var.google_dkim_txt_value))]
+}
