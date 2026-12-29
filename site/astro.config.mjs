@@ -12,12 +12,14 @@ const robotSidebar = fs.existsSync(robotSidebarPath)
   : [];
 
 const gaMeasurementId = process.env.PUBLIC_GA_MEASUREMENT_ID?.trim() || undefined;
+const adsenseClientId = process.env.PUBLIC_ADSENSE_CLIENT_ID?.trim() || undefined;
 
 const starlightConfig = createAirStarlightConfig({
   title: 'AIR Robotics',
   description: 'Unified documentation hub for AIR Robotics open-source robots.',
   sidebar: [...robotSidebar],
   gaMeasurementId,
+  adsenseClientId,
 });
 
 export default defineConfig({

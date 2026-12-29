@@ -1,0 +1,20 @@
+---
+import { createAirAdSenseHead } from '../index.ts';
+
+export interface Props {
+  clientId?: string;
+}
+
+const scripts = createAirAdSenseHead(Astro.props.clientId);
+---
+
+{
+  scripts.map((entry) => (
+    <script
+      is:inline
+      async={entry.attrs.async}
+      src={entry.attrs.src}
+      crossorigin={entry.attrs.crossorigin}
+    />
+  ))
+}

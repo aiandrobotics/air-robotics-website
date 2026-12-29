@@ -38,6 +38,23 @@ export interface AirStarlightOptions {
   customCss?: string[];
   sidebar?: unknown[];
   gaMeasurementId?: string;
+  adsenseClientId?: string;
+}
+
+export function createAirAdSenseHead(clientId?: string) {
+  const id = clientId?.trim();
+  if (!id) return [];
+
+  return [
+    {
+      tag: 'script' as const,
+      attrs: {
+        async: true,
+        src: `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(id)}`,
+        crossorigin: 'anonymous' as const,
+      },
+    },
+  ];
 }
 
 export function createAirAnalyticsHead(tagId?: string) {
@@ -75,6 +92,7 @@ export function createAirStarlightConfig(options: AirStarlightOptions) {
     customCss = [],
     sidebar = [],
     gaMeasurementId,
+    adsenseClientId,
   } = options;
 
   return {
@@ -99,7 +117,7 @@ export function createAirStarlightConfig(options: AirStarlightOptions) {
       MobileMenuFooter: '@air-robotics/docs-theme/AirStarlightMobileFooter.astro',
     },
     customCss: ['@air-robotics/docs-theme/starlight.css', ...customCss],
-    head: createAirAnalyticsHead(gaMeasurementId),
+    head: [...createAirAnalyticsHead(gaMeasurementId), ...createAirAdSenseHead(adsenseClientId)],
     tableOfContents: false,
     sidebar,
   };
