@@ -1,5 +1,6 @@
 ---
 import '../styles/tokens.css';
+import AirAnalytics from './AirAnalytics.astro';
 import AirFooter from './AirFooter.astro';
 import AirHeader from './AirHeader.astro';
 
@@ -7,9 +8,15 @@ export interface Props {
   title: string;
   description: string;
   currentPath?: string;
+  gaMeasurementId?: string;
 }
 
-const { title, description, currentPath = Astro.url.pathname } = Astro.props;
+const {
+  title,
+  description,
+  currentPath = Astro.url.pathname,
+  gaMeasurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID,
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -17,6 +24,7 @@ const { title, description, currentPath = Astro.url.pathname } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <AirAnalytics measurementId={gaMeasurementId} />
     <meta name="color-scheme" content="light" />
     <script is:inline>
       try {

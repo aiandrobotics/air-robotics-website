@@ -37,6 +37,34 @@ export interface AirStarlightOptions {
   githubUrl?: string;
   customCss?: string[];
   sidebar?: unknown[];
+  gaMeasurementId?: string;
+}
+
+export function createAirAnalyticsHead(tagId?: string) {
+  const id = tagId?.trim();
+  if (!id) return [];
+
+  const isGtm = id.startsWith('GTM-');
+  const scriptSrc = isGtm
+    ? `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(id)}`
+    : `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+  const configLine = isGtm ? '' : `\ngtag('config', ${JSON.stringify(id)});`;
+
+  return [
+    {
+      tag: 'script' as const,
+      attrs: {
+        async: true,
+        src: scriptSrc,
+      },
+    },
+    {
+      tag: 'script' as const,
+      content: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());${configLine}`,
+    },
+  ];
 }
 
 export function createAirStarlightConfig(options: AirStarlightOptions) {
@@ -46,6 +74,7 @@ export function createAirStarlightConfig(options: AirStarlightOptions) {
     githubUrl = AIR_BRAND.githubOrgUrl,
     customCss = [],
     sidebar = [],
+    gaMeasurementId,
   } = options;
 
   return {
@@ -70,6 +99,7 @@ export function createAirStarlightConfig(options: AirStarlightOptions) {
       MobileMenuFooter: '@air-robotics/docs-theme/AirStarlightMobileFooter.astro',
     },
     customCss: ['@air-robotics/docs-theme/starlight.css', ...customCss],
+    head: createAirAnalyticsHead(gaMeasurementId),
     tableOfContents: false,
     sidebar,
   };
