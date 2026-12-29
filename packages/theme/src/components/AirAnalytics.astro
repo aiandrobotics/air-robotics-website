@@ -1,0 +1,19 @@
+---
+import { createAirAnalyticsHead } from '../index.ts';
+
+export interface Props {
+  measurementId?: string;
+}
+
+const scripts = createAirAnalyticsHead(Astro.props.measurementId);
+---
+
+{
+  scripts.map((entry) =>
+    entry.attrs ? (
+      <script is:inline async={entry.attrs.async} src={entry.attrs.src} />
+    ) : (
+      <script is:inline set:html={entry.content} />
+    ),
+  )
+}

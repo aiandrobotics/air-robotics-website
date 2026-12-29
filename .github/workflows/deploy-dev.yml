@@ -51,6 +51,8 @@ jobs:
         run: pnpm sync:docs
 
       - name: Lint, check, and build site
+        env:
+          PUBLIC_GA_MEASUREMENT_ID: ${{ vars.PUBLIC_GA_MEASUREMENT_ID }}
         run: pnpm lint && pnpm check && pnpm build
 
       - name: Detect infrastructure changes
