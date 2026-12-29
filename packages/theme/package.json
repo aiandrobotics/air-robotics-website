@@ -15,6 +15,7 @@
     "./logo.png": "./src/assets/logo.png",
     "./AirLayout.astro": "./src/components/AirLayout.astro",
     "./AirAnalytics.astro": "./src/components/AirAnalytics.astro",
+    "./AirAdSense.astro": "./src/components/AirAdSense.astro",
     "./AirHeader.astro": "./src/components/AirHeader.astro",
     "./AirFooter.astro": "./src/components/AirFooter.astro",
     "./AirSearch.astro": "./src/components/AirSearch.astro",
